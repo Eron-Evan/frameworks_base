@@ -64,6 +64,10 @@
     <integer name="config_batteryOverrideStyle">-1</integer>
     <bool name="config_themedBatteryPercentWhileCharging">false</bool>
 
+    <!-- Back gesture arrow, replaced by the overlays of the theme store -->
+    <integer name="config_backGestureArrowMode">0</integer>
+    <string name="config_backGestureArrowPathData" translatable="false">M 1,-1 L 0,0 L 1,1</string>
+
     <!-- Charging animation, replaced by the overlays of the theme store -->
     <bool name="config_useCustomChargingAnim">false</bool>
     <integer name="config_chargingAnimMode">0</integer>
