@@ -70,6 +70,9 @@ object DynamicIslandFeatureSettings {
     /** Cards morph out of the island capsule and back into it (1) instead of the reveal (0). */
     const val FLUID_MOTION = "status_bar_dynamic_island_fluid_motion"
 
+    /** Progress of music, timers and downloads drawn around the ColorOS capsule. */
+    const val PROGRESS_RIM = "status_bar_dynamic_island_progress_rim"
+
     /** Open cards from the top of the capsule, over the camera cutout, instead of below it. */
     const val COVER_CUTOUT = "status_bar_dynamic_island_cover_cutout"
     /** Extra vertical offset of opened cards, in dp. */

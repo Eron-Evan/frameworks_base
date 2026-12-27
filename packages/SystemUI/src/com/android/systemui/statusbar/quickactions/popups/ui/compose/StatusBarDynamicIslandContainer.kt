@@ -334,6 +334,7 @@ fun StatusBarDynamicIslandContainer(
                         visible = selectedChip != null && !popupVisible,
                         hole = cutoutSpec.holeSize,
                         tall = chip.isCallChip(),
+                        rim = rememberIslandRim(chip),
                         onGone = {
                             present = false
                             leaving[0] = null

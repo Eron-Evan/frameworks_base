@@ -123,6 +123,7 @@ internal fun CosIslandShell(
     onGone: () -> Unit,
     modifier: Modifier = Modifier,
     tall: Boolean = false,
+    rim: IslandRim? = null,
     content: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -294,7 +295,9 @@ internal fun CosIslandShell(
                         )
                         drawContent()
                         val stroke = CosIsland.StrokeWidth.toPx()
-                        if (size.minDimension > stroke * 2) {
+                        if (rim != null) {
+                            drawIslandRim(rim, IslandRimStroke.toPx(), alpha.value)
+                        } else if (size.minDimension > stroke * 2) {
                             drawRoundRect(
                                 CosIsland.StrokeColor,
                                 topLeft = Offset(stroke / 2f, stroke / 2f),
