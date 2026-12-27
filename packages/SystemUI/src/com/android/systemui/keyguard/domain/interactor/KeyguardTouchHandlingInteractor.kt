@@ -218,6 +218,9 @@ constructor(
      */
     val shouldOpenSettings = _shouldOpenSettings.asStateFlow()
 
+    private val _lastSceneTapPosition = MutableStateFlow<Point?>(null)
+    val lastSceneTapPosition: StateFlow<Point?> = _lastSceneTapPosition.asStateFlow()
+
     private var delayedHideMenuJob: Job? = null
 
     init {
@@ -268,6 +271,7 @@ constructor(
     fun onSceneClick(x: Float, y: Float) {
         if (SceneContainerFlag.isEnabled) {
             pulsingGestureListener.onSingleTapUp(x, y)
+            _lastSceneTapPosition.value = Point(x.roundToInt(), y.roundToInt())
         }
     }
 
