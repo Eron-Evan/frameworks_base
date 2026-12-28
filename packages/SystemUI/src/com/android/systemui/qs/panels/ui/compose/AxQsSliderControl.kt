@@ -499,7 +499,9 @@ private fun AxQsFlatSlider(
                 val tint = if (maxWidth * fraction >= iconCenter) iconOnFill else iconOnTrack
                 CompositionLocalProvider(LocalContentColor provides tint) {
                     Box(
-                        Modifier.padding(start = iconCenter - FlatSliderIconSize / 2),
+                        Modifier.padding(
+                            start = (iconCenter - FlatSliderIconSize / 2).coerceAtLeast(0.dp)
+                        ),
                     ) {
                         icon()
                     }
