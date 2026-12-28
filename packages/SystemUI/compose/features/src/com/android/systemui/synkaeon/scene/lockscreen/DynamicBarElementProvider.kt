@@ -125,7 +125,7 @@ constructor(
     private fun DynamicBar(modifier: Modifier) {
         val expanded by viewModel.isKeyguardExpanded.collectAsStateWithLifecycle()
         val chipState by viewModel.chipState.collectAsStateWithLifecycle()
-        val lowUdfps by viewModel.isLowUdfps.collectAsStateWithLifecycle()
+        val chipDropPx by viewModel.keyguardChipDropPx.collectAsStateWithLifecycle()
         val customClock by
             keyguardClockInteractor.isCustomClockEnabled.collectAsStateWithLifecycle()
 
@@ -181,7 +181,9 @@ constructor(
                         val placeable = measurable.measure(Constraints.fixed(width, cardHeight))
                         layout(width, height) { placeable.place(0, top) }
                     } else {
-                        val side = if (lowUdfps) 0 else sideSpace.roundToPx()
+                        // Null if the chip has to go above the fingerprint icon
+                        val drop = chipDropPx
+                        val side = if (drop == null) 0 else sideSpace.roundToPx()
                         val placeable =
                             measurable.measure(
                                 Constraints(
@@ -190,8 +192,8 @@ constructor(
                                 )
                             )
                         val bottom =
-                            if (lowUdfps) lockTop - 12.dp.roundToPx()
-                            else height - bottomSpace.roundToPx()
+                            if (drop == null) lockTop - 12.dp.roundToPx()
+                            else height - bottomSpace.roundToPx() + drop
                         layout(width, height) {
                             placeable.place(
                                 (width - placeable.width) / 2,
