@@ -35,7 +35,7 @@ import com.android.systemui.utils.lifecycle.repeatOnLifecycle
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 import com.android.systemui.tuner.TunerService
-import com.android.internal.util.evolution.Utils
+import com.android.internal.util.synkaeon.Utils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.StateFlow
@@ -66,7 +66,7 @@ object AlternateBouncerUdfpsViewBinder {
         val bgView = view.bgView
 
         val packageInstalled = Utils.isPackageInstalled(
-            view.context, "org.evolution.udfps.icons"
+            view.context, "org.synkaeon.udfps.icons"
         )
 
         val shouldUseCustomUdfpsIcon: StateFlow<Boolean> = callbackFlow {

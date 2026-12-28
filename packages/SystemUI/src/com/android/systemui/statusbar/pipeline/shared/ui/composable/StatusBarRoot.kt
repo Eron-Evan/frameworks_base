@@ -120,7 +120,7 @@ import com.android.systemui.compose.modifiers.sysUiResTagContainer
 import com.android.systemui.compose.modifiers.sysuiResTag
 import com.android.systemui.display.dagger.DisplayAware
 import com.android.systemui.display.dagger.PerDisplaySingleton
-import com.android.systemui.evolution.scene.shade.StatusBarBrightnessGesture
+import com.android.systemui.synkaeon.scene.shade.StatusBarBrightnessGesture
 import com.android.systemui.headline.shared.StatusBarHeadline
 import com.android.systemui.headline.ui.composable.Headline
 import com.android.systemui.headline.ui.composable.drawWithHeadlineScrim

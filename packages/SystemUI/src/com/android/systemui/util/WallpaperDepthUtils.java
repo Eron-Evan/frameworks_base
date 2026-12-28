@@ -241,7 +241,7 @@ public class WallpaperDepthUtils {
         if (info == null) {
             return false;
         }
-        // AOSP's picker, or the Google picker Evolution X ships.
+        // AOSP's picker, or the Google picker Synkaeon ships.
         String pkg = info.getPackageName();
         return ("com.android.wallpaper".equals(pkg)
                 || "com.google.android.apps.wallpaper".equals(pkg))

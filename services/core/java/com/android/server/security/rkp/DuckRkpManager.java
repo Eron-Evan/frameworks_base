@@ -48,7 +48,7 @@ public final class DuckRkpManager {
     private static final String TAG = "DuckRkp";
     private static final String SOURCE_KEY = "spoof_trickystore_keybox_source";
     private static final String MASTER_KEY = "spoof_trickystore_enabled";
-    private static final String TRICKYSTORE_DEFAULT_PROP = "ro.evolution.spoof.trickystore";
+    private static final String TRICKYSTORE_DEFAULT_PROP = "ro.synkaeon.spoof.trickystore";
     private static final long TIMEOUT_MS = 240000;
     private static final long COOLDOWN_MS = 60000;
     private static final long RETRY_MS = TimeUnit.MINUTES.toMillis(30);

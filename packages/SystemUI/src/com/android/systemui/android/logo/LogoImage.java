@@ -57,11 +57,10 @@ public abstract class LogoImage extends ImageView implements DarkReceiver {
 
     private static final String TAG = "LogoImage";
 
-    public static final int LOGO_STYLE_CUSTOM = 34;
+    public static final int LOGO_STYLE_CUSTOM = 33;
 
     // Indexed by the STATUS_BAR_LOGO_STYLE setting; out of range falls back to index 0.
     private static final int[] LOGO_RES_IDS = {
-            R.drawable.ic_evolution_logo,
             R.drawable.ic_android_logo,
             R.drawable.ic_adidas,
             R.drawable.ic_alien,

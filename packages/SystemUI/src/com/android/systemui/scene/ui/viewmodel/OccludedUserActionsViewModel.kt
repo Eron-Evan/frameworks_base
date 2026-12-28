@@ -19,7 +19,7 @@ package com.android.systemui.scene.ui.viewmodel
 import android.content.res.Resources
 import com.android.compose.animation.scene.UserAction
 import com.android.compose.animation.scene.UserActionResult
-import com.android.systemui.evolution.scene.shade.QuickPulldownInteractor
+import com.android.systemui.synkaeon.scene.shade.QuickPulldownInteractor
 import com.android.systemui.res.R
 import com.android.systemui.shade.ShadeDisplayAware
 import com.android.systemui.shade.domain.interactor.ShadeModeInteractor

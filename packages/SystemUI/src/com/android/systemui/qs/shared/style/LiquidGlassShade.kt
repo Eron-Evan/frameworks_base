@@ -21,7 +21,7 @@ import com.android.systemui.cos.rememberCosFeature
 import com.android.systemui.shade.rememberShadeBlur
 
 /**
- * What Evolution X adds to [LiquidGlass]: the shade colors stay with ShadeColors and its
+ * What Synkaeon adds to [LiquidGlass]: the shade colors stay with ShadeColors and its
  * shade_color_style, and the ColorOS QS panel only picks the card material, so neither is a
  * Liquid Glass switch of its own.
  */

@@ -31,7 +31,7 @@ import com.android.systemui.clock.ui.viewmodel.AmPmStyle
 import com.android.systemui.clock.ui.viewmodel.ClockViewModel
 import com.android.systemui.desktop.domain.interactor.DesktopInteractor
 import com.android.systemui.display.dagger.SystemUIDisplaySubcomponent
-import com.android.systemui.evolution.scene.shade.QsHeaderImageInteractor
+import com.android.systemui.synkaeon.scene.shade.QsHeaderImageInteractor
 import com.android.systemui.kairos.KairosNetwork
 import com.android.systemui.lifecycle.HydratedActivatable
 import com.android.systemui.plugins.ActivityStarter

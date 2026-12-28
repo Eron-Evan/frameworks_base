@@ -349,8 +349,8 @@ import com.android.internal.telecom.TelecomDependencies;
 import com.android.internal.util.Preconditions;
 import com.android.modules.utils.ravenwood.RavenwoodHelper;
 
-import org.evolution.display.IRefreshRateManagerService;
-import org.evolution.display.RefreshRateManager;
+import org.synkaeon.display.IRefreshRateManagerService;
+import org.synkaeon.display.RefreshRateManager;
 
 import java.util.Map;
 import java.util.Objects;

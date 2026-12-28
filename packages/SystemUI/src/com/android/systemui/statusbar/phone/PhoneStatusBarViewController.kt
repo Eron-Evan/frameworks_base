@@ -28,7 +28,7 @@ import android.view.ViewConfiguration
 import androidx.annotation.VisibleForTesting
 import com.android.systemui.Gefingerpoken
 import com.android.systemui.display.dagger.DisplayAware
-import com.android.systemui.evolution.scene.shade.StatusBarBrightnessGesture
+import com.android.systemui.synkaeon.scene.shade.StatusBarBrightnessGesture
 import com.android.systemui.plugins.DarkIconDispatcher
 import com.android.systemui.res.R
 import com.android.systemui.scene.shared.flag.SceneContainerFlag

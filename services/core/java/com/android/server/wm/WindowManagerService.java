@@ -50,8 +50,8 @@ import static android.provider.Settings.Global.DEVELOPMENT_ENABLE_NON_RESIZABLE_
 import static android.provider.Settings.Global.DEVELOPMENT_FORCE_DESKTOP_MODE_ON_EXTERNAL_DISPLAYS;
 import static android.provider.Settings.Global.DEVELOPMENT_FORCE_RESIZABLE_ACTIVITIES;
 import static android.provider.Settings.Global.DEVELOPMENT_WM_DISPLAY_SETTINGS_PATH;
-import static android.provider.Settings.Global.EVOLUTION_WINDOW_BLOCK_SCREENRECORD_DETECTION;
-import static android.provider.Settings.Global.EVOLUTION_WINDOW_BLOCK_SCREENSHOT_DETECTION;
+import static android.provider.Settings.Global.SYNKAEON_WINDOW_BLOCK_SCREENRECORD_DETECTION;
+import static android.provider.Settings.Global.SYNKAEON_WINDOW_BLOCK_SCREENSHOT_DETECTION;
 import static android.provider.Settings.Global.HIDE_SCREEN_CAPTURE_STATUS;
 import static android.view.ContentRecordingSession.RECORD_CONTENT_TASK;
 import static android.view.Display.DEFAULT_DISPLAY;
@@ -813,9 +813,9 @@ public class WindowManagerService extends IWindowManager.Stub
 
     // Cached screen capture detection preferences. Volatile since they are written from the
     // settings observer and read from binder threads / under mGlobalLock.
-    private volatile boolean mEvolutionWindowBlockScreenshotDetection = false;
-    private volatile boolean mEvolutionWindowBlockScreenrecordDetection = false;
-    private volatile boolean mEvolutionHideScreenCaptureStatus = false;
+    private volatile boolean mSynkaeonWindowBlockScreenshotDetection = false;
+    private volatile boolean mSynkaeonWindowBlockScreenrecordDetection = false;
+    private volatile boolean mSynkaeonHideScreenCaptureStatus = false;
 
     final H mH = new H();
 
@@ -897,11 +897,11 @@ public class WindowManagerService extends IWindowManager.Stub
                 Settings.Global.MAXIMUM_OBSCURING_OPACITY_FOR_TOUCH);
         private final Uri mDevelopmentOverrideDesktopExperienceUri = Settings.Global.getUriFor(
                 Settings.Global.DEVELOPMENT_OVERRIDE_DESKTOP_EXPERIENCE_FEATURES);
-        private final Uri mEvolutionBlockScreenshotDetectionUri = Settings.Global.getUriFor(
-                EVOLUTION_WINDOW_BLOCK_SCREENSHOT_DETECTION);
-        private final Uri mEvolutionBlockScreenrecordDetectionUri = Settings.Global.getUriFor(
-                EVOLUTION_WINDOW_BLOCK_SCREENRECORD_DETECTION);
-        private final Uri mEvolutionHideScreenCaptureStatusUri = Settings.Global.getUriFor(
+        private final Uri mSynkaeonBlockScreenshotDetectionUri = Settings.Global.getUriFor(
+                SYNKAEON_WINDOW_BLOCK_SCREENSHOT_DETECTION);
+        private final Uri mSynkaeonBlockScreenrecordDetectionUri = Settings.Global.getUriFor(
+                SYNKAEON_WINDOW_BLOCK_SCREENRECORD_DETECTION);
+        private final Uri mSynkaeonHideScreenCaptureStatusUri = Settings.Global.getUriFor(
                 HIDE_SCREEN_CAPTURE_STATUS);
         private final Uri mWindowIgnoreSecureUri = Settings.Global.getUriFor(
                 Settings.Global.WINDOW_IGNORE_SECURE);
@@ -959,11 +959,11 @@ public class WindowManagerService extends IWindowManager.Stub
                     UserHandle.USER_ALL);
             resolver.registerContentObserver(mDevelopmentOverrideDesktopExperienceUri, false, this,
                     UserHandle.USER_ALL);
-            resolver.registerContentObserver(mEvolutionBlockScreenshotDetectionUri, false, this,
+            resolver.registerContentObserver(mSynkaeonBlockScreenshotDetectionUri, false, this,
                     UserHandle.USER_ALL);
-            resolver.registerContentObserver(mEvolutionBlockScreenrecordDetectionUri, false, this,
+            resolver.registerContentObserver(mSynkaeonBlockScreenrecordDetectionUri, false, this,
                     UserHandle.USER_ALL);
-            resolver.registerContentObserver(mEvolutionHideScreenCaptureStatusUri, false, this,
+            resolver.registerContentObserver(mSynkaeonHideScreenCaptureStatusUri, false, this,
                     UserHandle.USER_ALL);
             resolver.registerContentObserver(mWindowIgnoreSecureUri, false, this,
                     UserHandle.USER_ALL);
@@ -1048,10 +1048,10 @@ public class WindowManagerService extends IWindowManager.Stub
                 return;
             }
 
-            if (mEvolutionBlockScreenshotDetectionUri.equals(uri)
-                    || mEvolutionBlockScreenrecordDetectionUri.equals(uri)
-                    || mEvolutionHideScreenCaptureStatusUri.equals(uri)) {
-                updateEvolutionBlockScreenCaptureDetection();
+            if (mSynkaeonBlockScreenshotDetectionUri.equals(uri)
+                    || mSynkaeonBlockScreenrecordDetectionUri.equals(uri)
+                    || mSynkaeonHideScreenCaptureStatusUri.equals(uri)) {
+                updateSynkaeonBlockScreenCaptureDetection();
                 return;
             }
 
@@ -1075,7 +1075,7 @@ public class WindowManagerService extends IWindowManager.Stub
             updateMaximumObscuringOpacityForTouch();
             updateDisableSecureWindows();
             updateMagnifyIme();
-            updateEvolutionBlockScreenCaptureDetection();
+            updateSynkaeonBlockScreenCaptureDetection();
             updateWallpaperZoomEnabled();
             syncLiquidGlass(mContext.getContentResolver());
             if (mGlassCustomization == null) {
@@ -1220,19 +1220,19 @@ public class WindowManagerService extends IWindowManager.Stub
             }
         }
 
-        void updateEvolutionBlockScreenCaptureDetection() {
+        void updateSynkaeonBlockScreenCaptureDetection() {
             final ContentResolver resolver = mContext.getContentResolver();
             final boolean wasRecordDetectionBlocked = isScreenRecordDetectionBlocked();
-            final boolean wasHideScreenCaptureStatus = mEvolutionHideScreenCaptureStatus;
+            final boolean wasHideScreenCaptureStatus = mSynkaeonHideScreenCaptureStatus;
 
-            mEvolutionWindowBlockScreenshotDetection = Settings.Global.getInt(
-                    resolver, EVOLUTION_WINDOW_BLOCK_SCREENSHOT_DETECTION, 0) != 0;
-            mEvolutionWindowBlockScreenrecordDetection = Settings.Global.getInt(
-                    resolver, EVOLUTION_WINDOW_BLOCK_SCREENRECORD_DETECTION, 0) != 0;
-            mEvolutionHideScreenCaptureStatus = Settings.Global.getInt(
+            mSynkaeonWindowBlockScreenshotDetection = Settings.Global.getInt(
+                    resolver, SYNKAEON_WINDOW_BLOCK_SCREENSHOT_DETECTION, 0) != 0;
+            mSynkaeonWindowBlockScreenrecordDetection = Settings.Global.getInt(
+                    resolver, SYNKAEON_WINDOW_BLOCK_SCREENRECORD_DETECTION, 0) != 0;
+            mSynkaeonHideScreenCaptureStatus = Settings.Global.getInt(
                     resolver, HIDE_SCREEN_CAPTURE_STATUS, 0) != 0;
 
-            if (wasHideScreenCaptureStatus != mEvolutionHideScreenCaptureStatus) {
+            if (wasHideScreenCaptureStatus != mSynkaeonHideScreenCaptureStatus) {
                 // The hide switch also acts as the master switch for secure content capture
                 // (see getDisableSecureWindows()). Re-evaluate existing window surfaces so the
                 // new state applies without restarting apps.
@@ -8199,29 +8199,29 @@ public class WindowManagerService extends IWindowManager.Stub
         return 0;
     }
 
-    // The Liquid Glass switches of Evolver, handed to SurfaceFlinger as properties.
+    // The Liquid Glass switches of SynkLab, handed to SurfaceFlinger as properties.
     private static final String LIQUID_GLASS_SETTING = "liquid_glass";
-    private static final String LIQUID_GLASS_PROPERTY = "persist.sys.evolution.liquid_glass";
+    private static final String LIQUID_GLASS_PROPERTY = "persist.sys.synkaeon.liquid_glass";
 
     private static final String LIQUID_GLASS_STYLE_SETTING = "liquid_glass_style";
     private static final String LIQUID_GLASS_STYLE_PROPERTY =
-            "persist.sys.evolution.liquid_glass_style";
+            "persist.sys.synkaeon.liquid_glass_style";
 
     // How strongly the iOS style's glass rims refract, 0-100% of the strongest bend.
     private static final String LIQUID_GLASS_REFRACTION_SETTING = "liquid_glass_refraction";
     private static final String LIQUID_GLASS_REFRACTION_PROPERTY =
-            "persist.sys.evolution.liquid_glass_refraction";
+            "persist.sys.synkaeon.liquid_glass_refraction";
     private static final int LIQUID_GLASS_REFRACTION_DEFAULT = 60;
 
     // Darkens (-100) or lightens (100) the glass.
     private static final String LIQUID_GLASS_TINT_SETTING = "liquid_glass_tint";
     private static final String LIQUID_GLASS_TINT_PROPERTY =
-            "persist.sys.evolution.liquid_glass_tint";
+            "persist.sys.synkaeon.liquid_glass_tint";
 
     // The light on the rims, in percent of the default.
     private static final String LIQUID_GLASS_HIGHLIGHT_SETTING = "liquid_glass_highlight";
     private static final String LIQUID_GLASS_HIGHLIGHT_PROPERTY =
-            "persist.sys.evolution.liquid_glass_highlight";
+            "persist.sys.synkaeon.liquid_glass_highlight";
 
     private static void syncLiquidGlass(ContentResolver resolver) {
         final boolean on = Settings.Secure.getIntForUser(resolver, LIQUID_GLASS_SETTING, 0,
@@ -8245,11 +8245,11 @@ public class WindowManagerService extends IWindowManager.Stub
                 Integer.toString(Math.max(0, Math.min(200, highlight))));
     }
 
-    // Evolver's edge highlight and blur tint (Settings.Global ax_blur_*), which
+    // SynkLab's edge highlight and blur tint (Settings.Global ax_blur_*), which
     // SurfaceFlinger draws on the glass cards it composites. See BlurFilter.cpp.
-    private static final String LIQUID_GLASS_RIM_PROPERTY = "persist.sys.evolution.liquid_glass_rim";
+    private static final String LIQUID_GLASS_RIM_PROPERTY = "persist.sys.synkaeon.liquid_glass_rim";
     private static final String LIQUID_GLASS_AX_TINT_PROPERTY =
-            "persist.sys.evolution.liquid_glass_ax_tint";
+            "persist.sys.synkaeon.liquid_glass_ax_tint";
 
     private void syncGlassCustomization(AxBlurCustomization customization) {
         final AxBlurCustomization.State state = customization.getState();
@@ -11995,12 +11995,12 @@ public class WindowManagerService extends IWindowManager.Stub
 
     /** Whether apps must not be told about screenshots (hardware chord screenshot callbacks). */
     boolean isScreenshotDetectionBlocked() {
-        return mEvolutionHideScreenCaptureStatus || mEvolutionWindowBlockScreenshotDetection;
+        return mSynkaeonHideScreenCaptureStatus || mSynkaeonWindowBlockScreenshotDetection;
     }
 
     /** Whether apps must always be told that they are not part of a screen recording. */
     boolean isScreenRecordDetectionBlocked() {
-        return mEvolutionHideScreenCaptureStatus || mEvolutionWindowBlockScreenrecordDetection;
+        return mSynkaeonHideScreenCaptureStatus || mSynkaeonWindowBlockScreenrecordDetection;
     }
 
     /**
@@ -12332,7 +12332,7 @@ public class WindowManagerService extends IWindowManager.Stub
      */
     boolean getDisableSecureWindows() {
         // Keep the cached hide flag first so enabling it avoids a Settings lookup here.
-        return mEvolutionHideScreenCaptureStatus
+        return mSynkaeonHideScreenCaptureStatus
                 || Settings.Global.getInt(mContext.getContentResolver(),
                         Settings.Global.WINDOW_IGNORE_SECURE, 0) == 1
                 || mDisableSecureWindows;

@@ -20,14 +20,14 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Slog;
 
-import com.android.internal.util.evolution.DisplayRefreshRateHelper;
+import com.android.internal.util.synkaeon.DisplayRefreshRateHelper;
 import com.android.server.ServiceThread;
 
 import java.util.ArrayList;
 
-import org.evolution.display.IRefreshRateListener;
-import org.evolution.display.IRefreshRateManagerService;
-import com.android.server.EvolutionSystemExService;
+import org.synkaeon.display.IRefreshRateListener;
+import org.synkaeon.display.IRefreshRateManagerService;
+import com.android.server.SynkaeonSystemExService;
 
 public final class DisplayRefreshRateController {
 
@@ -39,7 +39,7 @@ public final class DisplayRefreshRateController {
     private final Object mConfigLock = new Object();
     private final Object mListenerLock = new Object();
 
-    private EvolutionSystemExService mSystemExService;
+    private SynkaeonSystemExService mSystemExService;
 
     private static class InstanceHolder {
         private static DisplayRefreshRateController INSTANCE = new DisplayRefreshRateController();
@@ -235,7 +235,7 @@ public final class DisplayRefreshRateController {
         mHandler = new Handler(mServiceThread.getLooper());
     }
 
-    public void initSystemExService(EvolutionSystemExService service) {
+    public void initSystemExService(SynkaeonSystemExService service) {
         mSystemExService = service;
         mSystemExService.publishBinderService(REFRESH_RATE_MANAGER_SERVICE, new RefreshRateManagerService());
     }

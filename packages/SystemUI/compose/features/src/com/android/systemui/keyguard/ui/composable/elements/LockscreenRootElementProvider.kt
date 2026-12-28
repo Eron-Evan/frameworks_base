@@ -37,8 +37,8 @@ import com.android.compose.animation.scene.ContentScope
 import com.android.compose.animation.scene.ElementContentScope
 import com.android.compose.modifiers.thenIf
 import com.android.systemui.dagger.SysUISingleton
-import com.android.systemui.evolution.scene.EvolutionLockscreenKeys
-import com.android.systemui.evolution.scene.lockscreen.DynamicBarAnchors
+import com.android.systemui.synkaeon.scene.SynkaeonLockscreenKeys
+import com.android.systemui.synkaeon.scene.lockscreen.DynamicBarAnchors
 import com.android.systemui.keyguard.ui.composable.LockscreenTouchHandling
 import com.android.systemui.keyguard.ui.composable.modifier.burnInAware
 import com.android.systemui.keyguard.ui.composable.trackBurnInParameters
@@ -232,7 +232,7 @@ private fun LockscreenScope<ContentScope>.LockscreenSceneLayout(
             LockscreenElement(AmbientIndicationArea)
             LockscreenElement(Region.Lower)
             LockscreenElement(SettingsMenu)
-            Box { LockscreenElement(EvolutionLockscreenKeys.DynamicBar) }
+            Box { LockscreenElement(SynkaeonLockscreenKeys.DynamicBar) }
             LockscreenElement(BatteryChargingButton)
         },
         // LINT.ThenChange(/frameworks/base/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/transitions/FromLockscreenToCommunalTransition.kt)

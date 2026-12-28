@@ -131,7 +131,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-import com.android.internal.util.evolution.DeviceConfigUtils;
+import com.android.internal.util.synkaeon.DeviceConfigUtils;
 
 /**
  * The Settings provider contains global system-level device preferences.
@@ -22839,26 +22839,26 @@ public final class Settings {
         public static final String SCENE_CONTAINER_ENABLED = "scene_container_enabled";
 
         /**
-         * Whether Evolution X should block screenshot detection.
+         * Whether Synkaeon should block screenshot detection.
          * 
          * @hide
          */
         @android.annotation.Hide
-        public static final String EVOLUTION_WINDOW_BLOCK_SCREENSHOT_DETECTION = "window_block_screenshot_detection";
+        public static final String SYNKAEON_WINDOW_BLOCK_SCREENSHOT_DETECTION = "window_block_screenshot_detection";
 
         /**
-         * Whether Evolution X should block screen recording detection.
+         * Whether Synkaeon should block screen recording detection.
          * 
          * @hide
          */
         @android.annotation.Hide
-        public static final String EVOLUTION_WINDOW_BLOCK_SCREENRECORD_DETECTION = "window_block_screenrecord_detection";
+        public static final String SYNKAEON_WINDOW_BLOCK_SCREENRECORD_DETECTION = "window_block_screenrecord_detection";
 
         /**
-         * Whether Evolution X should hide screen capture status (both screenshot and screen
+         * Whether Synkaeon should hide screen capture status (both screenshot and screen
          * recording detection) from all apps. Acts as a master switch on top of
-         * {@link #EVOLUTION_WINDOW_BLOCK_SCREENSHOT_DETECTION} and
-         * {@link #EVOLUTION_WINDOW_BLOCK_SCREENRECORD_DETECTION}.
+         * {@link #SYNKAEON_WINDOW_BLOCK_SCREENSHOT_DETECTION} and
+         * {@link #SYNKAEON_WINDOW_BLOCK_SCREENRECORD_DETECTION}.
          *
          * @hide
          */

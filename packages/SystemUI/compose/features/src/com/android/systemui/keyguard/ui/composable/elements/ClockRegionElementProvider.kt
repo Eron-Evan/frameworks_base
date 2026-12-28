@@ -45,7 +45,7 @@ import com.android.systemui.Flags
 import com.android.systemui.customization.clocks.R as clocksR
 import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.deviceentry.domain.interactor.DeviceEntryInteractor
-import com.android.systemui.evolution.scene.EvolutionLockscreenKeys
+import com.android.systemui.synkaeon.scene.SynkaeonLockscreenKeys
 import com.android.systemui.keyguard.domain.interactor.KeyguardClockInteractor
 import com.android.systemui.keyguard.ui.viewmodel.KeyguardClockViewModel
 import com.android.systemui.keyguard.ui.viewmodel.KeyguardSmartspaceViewModel
@@ -102,18 +102,18 @@ constructor(
 
             Column {
                 LockscreenElement(
-                    EvolutionLockscreenKeys.FaceUnlockIcon,
+                    SynkaeonLockscreenKeys.FaceUnlockIcon,
                     Modifier.align(Alignment.CenterHorizontally),
                 )
                 LockscreenElement(
-                    EvolutionLockscreenKeys.AodStyle,
+                    SynkaeonLockscreenKeys.AodStyle,
                     Modifier.padding(
                         horizontal = dimensionResource(R.dimen.below_clock_padding_start)
                     ),
                 )
                 if (isCustomClockEnabled) {
                     LockscreenElement(
-                        EvolutionLockscreenKeys.ClockStyle,
+                        SynkaeonLockscreenKeys.ClockStyle,
                         Modifier.padding(top = clockTopPadding),
                     )
                 } else Row(
@@ -155,7 +155,7 @@ constructor(
                     } else if (Flags.flexiglassAospSliceView() && !isCustomClockEnabled) {
                         LockscreenElement(Smartspace.SliceView)
                     }
-                    EvolutionBelowClockElements()
+                    SynkaeonBelowClockElements()
                 }
             }
         }
@@ -185,18 +185,18 @@ constructor(
                         .padding(top = dimensionResource(R.dimen.keyguard_clock_top_margin)),
             ) {
                 LockscreenElement(
-                    EvolutionLockscreenKeys.FaceUnlockIcon,
+                    SynkaeonLockscreenKeys.FaceUnlockIcon,
                     Modifier.align(Alignment.CenterHorizontally),
                 )
                 LockscreenElement(
-                    EvolutionLockscreenKeys.AodStyle,
+                    SynkaeonLockscreenKeys.AodStyle,
                     Modifier.padding(
                         horizontal = dimensionResource(R.dimen.below_clock_padding_start)
                     ),
                 )
                 if (isCustomClockEnabled) {
                     // At the top, like KeyguardClockStyleSection.
-                    LockscreenElement(EvolutionLockscreenKeys.ClockStyle)
+                    LockscreenElement(SynkaeonLockscreenKeys.ClockStyle)
                 }
                 Column(
                     horizontalAlignment = Alignment.Start,
@@ -221,7 +221,7 @@ constructor(
                         LockscreenElement(Smartspace.SliceView)
                     }
                 }
-                if (isCustomClockEnabled) EvolutionBelowClockElements()
+                if (isCustomClockEnabled) SynkaeonBelowClockElements()
 
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -259,7 +259,7 @@ constructor(
                     if (shouldDateWeatherBeBelowLargeClock) {
                         LockscreenElement(Smartspace.DWA.LargeClock.Below)
                     }
-                    if (!isCustomClockEnabled) EvolutionBelowClockElements()
+                    if (!isCustomClockEnabled) SynkaeonBelowClockElements()
                 }
             }
         }
@@ -267,10 +267,10 @@ constructor(
 
     /** OmniJaws weather, info widgets and lock screen widgets, in the legacy order. */
     @Composable
-    private fun LockscreenScope<ElementContentScope>.EvolutionBelowClockElements() {
+    private fun LockscreenScope<ElementContentScope>.SynkaeonBelowClockElements() {
         if (!keyguardSmartspaceViewModel.isSmartspaceEnabled) {
             LockscreenElement(
-                EvolutionLockscreenKeys.Weather,
+                SynkaeonLockscreenKeys.Weather,
                 Modifier.padding(
                     start =
                         dimensionResource(clocksR.dimen.clock_padding_start) +
@@ -278,7 +278,7 @@ constructor(
                 ),
             )
         }
-        LockscreenElement(EvolutionLockscreenKeys.InfoWidgets, Modifier.padding(top = 12.dp))
-        LockscreenElement(EvolutionLockscreenKeys.Widgets, Modifier.padding(top = 8.dp))
+        LockscreenElement(SynkaeonLockscreenKeys.InfoWidgets, Modifier.padding(top = 12.dp))
+        LockscreenElement(SynkaeonLockscreenKeys.Widgets, Modifier.padding(top = 8.dp))
     }
 }

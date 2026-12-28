@@ -21,7 +21,7 @@ import com.android.compose.animation.scene.Edge
 import com.android.compose.animation.scene.TransitionBuilder
 import com.android.systemui.brightness.ui.compose.BrightnessSlider
 import com.android.systemui.brightness.ui.compose.BrightnessSliderDimensions
-import com.android.systemui.evolution.scene.shade.QsHeaderImageElement
+import com.android.systemui.synkaeon.scene.shade.QsHeaderImageElement
 import com.android.systemui.notifications.ui.composable.Notifications
 import com.android.systemui.qs.shared.ui.QuickSettings.Elements
 import com.android.systemui.qs.ui.composable.QuickSettingsScene

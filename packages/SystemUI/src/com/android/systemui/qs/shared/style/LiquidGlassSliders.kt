@@ -21,7 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 /**
  * The colors of the Quick Settings sliders with Liquid Glass: they keep the Monet colors of the
  * theme on a glass track, or take the iOS look, a white fill with an accent colored icon, as
- * Evolver's liquid_glass_slider_style picks.
+ * SynkLab's liquid_glass_slider_style picks.
  */
 object LiquidGlassSliders {
     private const val SETTING = "liquid_glass_slider_style"

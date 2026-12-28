@@ -7,7 +7,7 @@ package com.android.systemui.qs.panels.shared.model
 
 import androidx.compose.runtime.staticCompositionLocalOf
 
-/** The look of the Remix QS panel style, picked in Evolver and stored in Settings.System [SETTING]. */
+/** The look of the Remix QS panel style, picked in SynkLab and stored in Settings.System [SETTING]. */
 enum class QsStyle(val value: Int) {
     STOCK(0),
     REMIX(1),
@@ -72,7 +72,7 @@ enum class QsGlass {
 val LocalQsGlass = staticCompositionLocalOf { QsGlass.SOLID }
 
 /**
- * How much of its color the glass shows, 0 to 1, and whether Liquid glass has the RR sheen. Evolution X
+ * How much of its color the glass shows, 0 to 1, and whether Liquid glass has the RR sheen. Synkaeon
  * has no glass tune settings of its own, so these stay at their defaults.
  */
 data class QsGlassTune(val tint: Float = .5f, val sheen: Boolean = false)

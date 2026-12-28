@@ -183,7 +183,7 @@ import com.android.server.display.FreeformService;
 import com.android.server.display.color.ColorDisplayService;
 import com.android.server.dreams.DreamManagerService;
 import com.android.server.emergency.EmergencyAffordanceService;
-import com.android.server.evolution.CustomDeviceConfigService;
+import com.android.server.synkaeon.CustomDeviceConfigService;
 import com.android.server.files.FileService;
 import com.android.server.gesture.GestureIntentService;
 import com.android.server.gpu.GpuService;
@@ -362,7 +362,7 @@ import java.util.TreeSet;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Future;
 
-import com.android.server.EvolutionSystemExService;
+import com.android.server.SynkaeonSystemExService;
 
 /**
  * Entry point to {@code system_server}.
@@ -1593,7 +1593,7 @@ public final class SystemServer implements Dumpable {
 
     // Order of the old persist.sys.bootanimation_style index, see BootAnimation.cpp.
     private static final String[] LEGACY_BOOTANIM_NAMES = {
-        "default", "evo_reveal", "aokp", "cm", "ctos", "cyberpunk", "du", "google", "pac",
+        "default", "synk_reveal", "aokp", "cm", "ctos", "cyberpunk", "du", "google", "pac",
         "rr", "slim", "valorant", "custom",
     };
 
@@ -1866,8 +1866,8 @@ public final class SystemServer implements Dumpable {
             mSystemServiceManager.startService(GameSpaceService.class);
             t.traceEnd();
 
-            t.traceBegin("StartEvolutionSystemExService");
-            mSystemServiceManager.startService(EvolutionSystemExService.class);
+            t.traceBegin("StartSynkaeonSystemExService");
+            mSystemServiceManager.startService(SynkaeonSystemExService.class);
             t.traceEnd();
 
             // Start receiving calls from SensorManager services. Start in a separate thread

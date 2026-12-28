@@ -55,8 +55,8 @@ import com.android.systemui.Flags
 import com.android.systemui.blur.ui.composable.blur
 import com.android.systemui.compose.modifiers.sysuiResTag
 import com.android.systemui.dagger.SysUISingleton
-import com.android.systemui.evolution.scene.shade.QsHeaderImageInteractor
-import com.android.systemui.evolution.scene.shade.QsHeaderImagePanelLayer
+import com.android.systemui.synkaeon.scene.shade.QsHeaderImageInteractor
+import com.android.systemui.synkaeon.scene.shade.QsHeaderImagePanelLayer
 import com.android.systemui.headline.shared.StatusBarHeadline
 import com.android.systemui.keyguard.ui.composable.elements.LockscreenElements
 import com.android.systemui.lifecycle.rememberViewModel

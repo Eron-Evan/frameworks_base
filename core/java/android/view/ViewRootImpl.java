@@ -1730,7 +1730,7 @@ public final class ViewRootImpl implements ViewParent,
     }
 
     /** Draws the bottom bar of an app as Liquid Glass, null when that is off. */
-    private com.android.internal.util.evolution.glass.LiquidTabBars mLiquidTabBars;
+    private com.android.internal.util.synkaeon.glass.LiquidTabBars mLiquidTabBars;
 
     /**
      * We have one child
@@ -1744,7 +1744,7 @@ public final class ViewRootImpl implements ViewParent,
                 if (attrs.type >= WindowManager.LayoutParams.FIRST_APPLICATION_WINDOW
                         && attrs.type <= WindowManager.LayoutParams.LAST_APPLICATION_WINDOW) {
                     mLiquidTabBars =
-                            com.android.internal.util.evolution.glass.LiquidTabBars.create(mContext);
+                            com.android.internal.util.synkaeon.glass.LiquidTabBars.create(mContext);
                 }
 
                 mViewLayoutDirectionInitial = mView.getRawLayoutDirection();
@@ -1978,7 +1978,7 @@ public final class ViewRootImpl implements ViewParent,
                                     + mWindow + " -- another window of type "
                                     + mWindowAttributes.type + " already exists");
                         case WindowManagerGlobal.ADD_PERMISSION_DENIED:
-                            if (com.android.internal.util.evolution.PixelPropsUtils.shouldBypassTaskPermission(Binder.getCallingUid())) {
+                            if (com.android.internal.util.synkaeon.PixelPropsUtils.shouldBypassTaskPermission(Binder.getCallingUid())) {
                                 return;
                             } else {
                                 throw new WindowManager.BadTokenException("Unable to add window "

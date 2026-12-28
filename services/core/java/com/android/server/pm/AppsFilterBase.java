@@ -403,7 +403,7 @@ public abstract class AppsFilterBase implements AppsFilterSnapshot {
                 || packageName.startsWith("com.axion.")
                 || packageName.startsWith("co.aospa.")
                 || packageName.startsWith("org.calyxos.")
-                || packageName.startsWith("org.evolution.")
+                || packageName.startsWith("org.synkaeon.")
                 || packageName.startsWith("org.lunaris.")
                 || packageName.startsWith("org.omnirom.")
                 || packageName.startsWith("org.protonaosp.");

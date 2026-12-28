@@ -16,7 +16,7 @@
 
 package com.android.systemui.statusbar.phone;
 
-import com.android.systemui.evolution.scene.EvolutionSceneWindowLayers;
+import com.android.systemui.synkaeon.scene.SynkaeonSceneWindowLayers;
 import static android.app.StatusBarManager.SESSION_KEYGUARD;
 import static android.app.StatusBarManager.WINDOW_STATE_SHOWING;
 import static android.app.StatusBarManager.WindowVisibleState;
@@ -975,9 +975,9 @@ public class CentralSurfacesImpl implements CoreStartable, CentralSurfaces,
         if (SceneContainerFlag.isEnabled()) {
             // The legacy shade root is hidden with the scene container, so the overlays live in
             // the scene window instead, behind the scenes (lockscreen, shade, bouncer).
-            ViewGroup sceneRoot = EvolutionSceneWindowLayers.sceneWindowRoot(root);
+            ViewGroup sceneRoot = SynkaeonSceneWindowLayers.sceneWindowRoot(root);
             if (sceneRoot != null) {
-                return EvolutionSceneWindowLayers.overlayContainer(sceneRoot);
+                return SynkaeonSceneWindowLayers.overlayContainer(sceneRoot);
             }
         }
 
@@ -1192,9 +1192,9 @@ public class CentralSurfacesImpl implements CoreStartable, CentralSurfaces,
         ViewGroup root = getNotificationShadeWindowView();
         View depthWallpaperView = mWallpaperDepthUtils.getDepthWallpaperView();
         if (SceneContainerFlag.isEnabled()) {
-            ViewGroup sceneRoot = EvolutionSceneWindowLayers.sceneWindowRoot(root);
+            ViewGroup sceneRoot = SynkaeonSceneWindowLayers.sceneWindowRoot(root);
             if (sceneRoot != null) {
-                EvolutionSceneWindowLayers.addDepthWallpaperLayer(sceneRoot);
+                SynkaeonSceneWindowLayers.addDepthWallpaperLayer(sceneRoot);
             }
         } else if (depthWallpaperView.getParent() == null) {
             root.setClipChildren(false);

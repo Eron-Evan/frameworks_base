@@ -3124,7 +3124,7 @@ public class AppWidgetServiceImpl extends IAppWidgetService.Stub
             }
         }
 
-        boolean isExemptLauncher = com.android.internal.util.evolution.PixelPropsUtils
+        boolean isExemptLauncher = com.android.internal.util.synkaeon.PixelPropsUtils
                 .isSystemLauncher(Binder.getCallingUid());
         long bitmapCacheMemoryUsage = widget.views.estimateMemoryUsage();
         long totalMemoryUsage = bitmapCacheMemoryUsage + widget.views.estimateIconMemoryUsage();

@@ -33,7 +33,7 @@ import androidx.annotation.Nullable;
 import com.android.internal.logging.MetricsLogger;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import org.omnirom.omnijaws.client.OmniJawsClient;
-import com.android.internal.util.evolution.Utils;
+import com.android.internal.util.synkaeon.Utils;
 import com.android.systemui.animation.Expandable;
 import com.android.systemui.dagger.qualifiers.Background;
 import com.android.systemui.dagger.qualifiers.Main;

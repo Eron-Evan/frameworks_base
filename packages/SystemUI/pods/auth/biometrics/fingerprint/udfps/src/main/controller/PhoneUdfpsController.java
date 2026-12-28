@@ -920,8 +920,8 @@ public class PhoneUdfpsController implements UdfpsController {
 
         mDisableSmartPixels = getSystemUiBool("config_disableSmartPixelsOnUDFPS");
 
-        if (com.android.internal.util.evolution.Utils.isPackageInstalled(mContext,
-                "org.evolution.udfps.animations")) {
+        if (com.android.internal.util.synkaeon.Utils.isPackageInstalled(mContext,
+                "org.synkaeon.udfps.animations")) {
             updateUdfpsAnimation();
             mConfigurationController.addCallback(mConfigurationListener);
         }

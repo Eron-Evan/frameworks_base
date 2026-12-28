@@ -742,7 +742,7 @@ internal fun glassAlphas(glass: QsGlass, tune: QsGlassTune): Pair<Float, Float>?
     }
 
 /**
- * Liquid Glass: Evolution X's lit glass rim, over RR's sheen with [sheen].
+ * Liquid Glass: Synkaeon's lit glass rim, over RR's sheen with [sheen].
  */
 internal fun Modifier.liquidRim(shape: Shape, sheen: Boolean = false): Modifier =
     (if (sheen) liquidSheen(shape) else this).liquidGlassRim(shape)

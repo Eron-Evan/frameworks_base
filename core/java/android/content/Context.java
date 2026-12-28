@@ -7368,11 +7368,11 @@ public abstract class Context {
 
     /**
      * Use with {@link #getSystemService(String)} to retrieve a
-     * {@link org.evolution.display.RefreshRateManager} for managing display refresh rate.
+     * {@link org.synkaeon.display.RefreshRateManager} for managing display refresh rate.
      *
      * @hide
      * @see #getSystemService
-     * @see org.evolution.display.RefreshRateManager
+     * @see org.synkaeon.display.RefreshRateManager
      */
     @android.annotation.Hide
     public static final String REFRESH_RATE_MANAGER_SERVICE = "refresh_rate_ext";

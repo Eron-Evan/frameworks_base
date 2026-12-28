@@ -1117,7 +1117,7 @@ class ClockStyle @JvmOverloads constructor(
         /**
          * A lockscreen clock style. The id is what gets stored in LOCK_SCREEN_CUSTOM_CLOCK_STYLE, so
          * it never changes and is never reused: removing a style retires its id (see below) instead
-         * of shifting the ones after it. Keep the ids in sync with Evolver's ClockUtils.
+         * of shifting the ones after it. Keep the ids in sync with SynkLab's ClockUtils.
          *
          * Retired ids: 18 (Text clock, replaced by the Words clock plugin).
          */

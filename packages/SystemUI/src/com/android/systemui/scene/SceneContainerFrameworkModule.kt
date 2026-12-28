@@ -22,7 +22,7 @@ import com.android.compose.animation.scene.SceneKey
 import com.android.internal.widget.LockPatternUtils
 import com.android.systemui.CoreStartable
 import com.android.systemui.Flags
-import com.android.systemui.evolution.scene.EvolutionSceneModule
+import com.android.systemui.synkaeon.scene.SynkaeonSceneModule
 import com.android.systemui.notifications.ui.composable.NotificationsShadeSessionModule
 import com.android.systemui.res.R
 import com.android.systemui.scene.domain.SceneDomainModule
@@ -53,7 +53,7 @@ import dagger.multibindings.IntoMap
             DreamSceneModule::class,
             DualShadeEducationInteractorModule::class,
             EmptySceneModule::class,
-            EvolutionSceneModule::class,
+            SynkaeonSceneModule::class,
             GoneSceneModule::class,
             LockscreenSceneModule::class,
             OccludedSceneModule::class,

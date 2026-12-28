@@ -94,7 +94,7 @@ object LiquidGlass {
     private var cosState: State<Boolean>? = null
     private var dualToneState: State<Boolean>? = null
 
-    /** Evolver's dual-tone shade switch for Liquid Glass. */
+    /** SynkLab's dual-tone shade switch for Liquid Glass. */
     fun dualTone(context: Context): State<Boolean> =
         dualToneState
             ?: synchronized(this) {
@@ -585,7 +585,7 @@ object LiquidGlassTune {
         }
     }
 
-    // The look set on Evolver's Liquid Glass page, laid over the tuned defaults. SurfaceFlinger
+    // The look set on SynkLab's Liquid Glass page, laid over the tuned defaults. SurfaceFlinger
     // takes the tint and the highlight for its own glass too, see WindowManagerService.
     const val QS_BLUR = "liquid_glass_qs_blur"
     const val QS_TINT = "liquid_glass_tint"

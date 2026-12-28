@@ -173,7 +173,7 @@ object StatusBarClockChip {
     private const val TEXT_DARK = 0xFF1B1B1F.toInt()
 
     // Chip styles are 1-based and match statusbar_clock_chip. The light ones have a near-white
-    // center that needs dark clock text. Keep in sync with Evolver's ClockBackgroundChipPreference.
+    // center that needs dark clock text. Keep in sync with SynkLab's ClockBackgroundChipPreference.
     private val LIGHT_STYLES = setOf(5)
     private val OUTLINE_STYLES = setOf(2, 8)
 

@@ -25,7 +25,7 @@ import com.android.compose.animation.Easings
 import com.android.compose.animation.scene.Edge
 import com.android.compose.animation.scene.TransitionBuilder
 import com.android.compose.animation.scene.transformation.seekSharedElementToOffsetUntilRelease
-import com.android.systemui.evolution.scene.shade.QsHeaderImageElement
+import com.android.systemui.synkaeon.scene.shade.QsHeaderImageElement
 import com.android.systemui.notifications.ui.composable.Notifications
 import com.android.systemui.qs.shared.ui.QuickSettings
 import com.android.systemui.shade.ui.composable.Shade

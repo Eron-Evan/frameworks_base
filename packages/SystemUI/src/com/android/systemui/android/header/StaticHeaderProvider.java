@@ -31,7 +31,7 @@ import android.util.Log;
 import java.util.Calendar;
 import java.util.Objects;
 
-import com.android.internal.util.evolution.Utils;
+import com.android.internal.util.synkaeon.Utils;
 
 public class StaticHeaderProvider implements
         StatusBarHeaderMachine.IStatusBarHeaderProvider {

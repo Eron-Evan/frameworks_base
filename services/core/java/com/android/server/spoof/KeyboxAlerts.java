@@ -52,7 +52,7 @@ import java.util.regex.Pattern;
 final class KeyboxAlerts {
     private static final String TAG = "KeyboxAlerts";
 
-    /** Settings.Secure switch, on unless set to 0. Shown in Evolver's TrickyStore screen. */
+    /** Settings.Secure switch, on unless set to 0. Shown in SynkLab's TrickyStore screen. */
     static final String ENABLED_KEY = "spoof_trickystore_keybox_alerts";
 
     /** Settings.Secure JSON: {"hash", "revoked", "leads": [days already warned about]}. */
@@ -70,7 +70,7 @@ final class KeyboxAlerts {
     private static final String SUB_SETTINGS = "com.android.settings.SubSettings";
     private static final String EXTRA_SHOW_FRAGMENT = ":settings:show_fragment";
     private static final String TRICKYSTORE_FRAGMENT =
-            "org.evolution.settings.fragments.miscellaneous.TrickyStore";
+            "org.synkaeon.settings.fragments.miscellaneous.TrickyStore";
 
     private static final long DAY_MS = TimeUnit.DAYS.toMillis(1);
     private static final Pattern PEM = Pattern.compile(

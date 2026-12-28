@@ -263,7 +263,7 @@ fun ContentScope.RemixTile(
         // dual target tile. These don't toggle on main click.
         val bounceContainer = uiState.isToggleable && (tapToggles || !isDualTarget)
 
-        // Evolution X Liquid Glass: the blur region and lit rim of the glass, and its press.
+        // Synkaeon Liquid Glass: the blur region and lit rim of the glass, and its press.
         val glassModifier =
             if (glass == QsGlass.LIQUID) {
                 (if (tune.sheen) Modifier.liquidSheen(decorShape) else Modifier)
