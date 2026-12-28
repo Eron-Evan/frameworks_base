@@ -81,6 +81,8 @@ public final class BackgroundBlurDrawable extends Drawable {
     public static final int MATERIAL_HEADS_UP_LIGHT = 10;
     /** Neutral glass of a dock. */
     public static final int MATERIAL_DOCK = 11;
+    /** The Liquid Glass of {@link #MATERIAL_NONE}, toned down over bright content. */
+    public static final int MATERIAL_GLASS_DIMMED = 13;
 
     private final Aggregator mAggregator;
     private final RenderNode mRenderNode;

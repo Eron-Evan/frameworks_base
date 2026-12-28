@@ -24,6 +24,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.spring
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -55,6 +56,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -1099,6 +1101,14 @@ val LocalGlassClipWindow =
 fun Modifier.glassBlurRegion(shape: Shape, material: Int = 0, clipSideways: Boolean = false): Modifier {
     val view = LocalView.current
     val drawable = remember(view) { arrayOfNulls<BackgroundBlurDrawable>(1) }
+    // Light text would disappear over bright content, so its glass is toned down there.
+    val lightText = MaterialTheme.colorScheme.onSurface.luminance() > 0.5f
+    val glassMaterial =
+        if (material == BackgroundBlurDrawable.MATERIAL_NONE && lightText) {
+            BackgroundBlurDrawable.MATERIAL_GLASS_DIMMED
+        } else {
+            material
+        }
     LiquidGlassTune.generation.value
     val cosShade = rememberCosFeature(CosFeature.Shade)
     // The glass follows the user's blur strength like the shade behind it, so a tile and the
@@ -1271,7 +1281,7 @@ fun Modifier.glassBlurRegion(shape: Shape, material: Int = 0, clipSideways: Bool
                             drawable[0] = it
                         }
                 blur.setVisible(true, false)
-                blur.setMaterial(material)
+                blur.setMaterial(glassMaterial)
                 blur.setColor(0)
                 blur.setBlurRadius(radius)
                 blur.setCornerRadius(
