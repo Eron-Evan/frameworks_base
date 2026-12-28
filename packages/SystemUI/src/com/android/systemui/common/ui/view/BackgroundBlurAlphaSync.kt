@@ -53,6 +53,7 @@ class BackgroundBlurAlphaSync(
             alpha *= v.alpha * v.transitionAlpha
             v = v.parent as? View
         }
+        if (alpha.isNaN()) alpha = 0f
         val blurAlpha = (255 * alpha.coerceIn(0f, 1f)).roundToInt()
         if (blur.alpha != blurAlpha) {
             blur.alpha = blurAlpha
