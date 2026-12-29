@@ -323,7 +323,8 @@ open class SettingsPreferenceGroupAdapter @JvmOverloads constructor(
     }
 
     protected fun isGroupDivider(preference: Preference) =
-        preference is GroupSectionDividerMixin || preference is PreferenceCategory
+        if (preference is OptionalSectionDividerMixin) preference.isSectionDivider()
+        else preference is GroupSectionDividerMixin || preference is PreferenceCategory
                 || preference is SpacePreference
 
     companion object {
