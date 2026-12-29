@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LocalContentColor
@@ -107,6 +108,18 @@ private fun MobileIcon(state: MobileIconState, iconModel: SignalIconModel.Cellul
     val netTypeSpacing =
         with(LocalDensity.current) { MobileIconDimensions.NetworkTypeIconSpacing.toDp() }
 
+    if (state.showHdBadge) {
+        val height = with(LocalDensity.current) { MobileIconDimensions.IconHeightSp.toDp() }
+        val paddingEnd = with(LocalDensity.current) { MobileIconDimensions.HdBadgePaddingSp.toDp() }
+        Image(
+            painter = painterResource(R.drawable.ic_hd_badge),
+            contentDescription = stringResource(R.string.status_bar_hd_calling),
+            modifier = Modifier.padding(end = paddingEnd).height(height),
+            colorFilter = ColorFilter.tint(contentColor, BlendMode.SrcIn),
+            contentScale = ContentScale.FillHeight,
+        )
+    }
+
     // ColorOS has a small label with the activity chevrons under it. It has no label for a type that
     // is a text of the carrier, which stays as it is.
     if (rememberCosFeature(CosFeature.MobileIcons) && networkTypeIcon !is NetworkType.Text) {
@@ -162,7 +175,11 @@ private fun MobileIcon(state: MobileIconState, iconModel: SignalIconModel.Cellul
         }
     }
 
-    MobileSignalIcon(viewModel = iconModel, color = contentColor)
+    if (state.showHd) {
+        HdSignalIcon(viewModel = iconModel, color = contentColor)
+    } else {
+        MobileSignalIcon(viewModel = iconModel, color = contentColor)
+    }
 
     if (roaming) {
         Spacer(Modifier.size(spacing))
@@ -176,6 +193,38 @@ private fun MobileIcon(state: MobileIconState, iconModel: SignalIconModel.Cellul
             modifier = Modifier.height(height).offset(y = paddingTop),
             colorFilter = ColorFilter.tint(contentColor, BlendMode.SrcIn),
             contentScale = ContentScale.FillHeight,
+        )
+    }
+}
+
+/** The signal strength with a small HD over its shortest bar. */
+@Composable
+private fun HdSignalIcon(viewModel: SignalIconModel.CellularTypeIconModel, color: Color) {
+    // The icon of a style can fill its top corner, so it only goes over the stock and ColorOS bars.
+    val themed = themedSignalIcon(viewModel.level, viewModel.numberOfLevels) != null
+    val cos = rememberCosFeature(CosFeature.MobileIcons)
+    val overlap =
+        when {
+            themed -> 0.sp
+            cos -> MobileIconDimensions.CosHdOverlapSp
+            else -> MobileIconDimensions.HdOverlapSp
+        }
+    val density = LocalDensity.current
+    val width = with(density) { MobileIconDimensions.HdWidthSp.toDp() }
+    val height = with(density) { MobileIconDimensions.HdHeightSp.toDp() }
+    val start = with(density) { width - overlap.toDp() }
+
+    Box {
+        MobileSignalIcon(
+            viewModel = viewModel,
+            color = color,
+            modifier = Modifier.padding(start = start),
+        )
+        Image(
+            painter = painterResource(R.drawable.ic_hd_calling),
+            contentDescription = stringResource(R.string.status_bar_hd_calling),
+            modifier = Modifier.align(Alignment.TopStart).size(width, height),
+            colorFilter = ColorFilter.tint(color, BlendMode.SrcIn),
         )
     }
 }
@@ -360,4 +409,10 @@ private object MobileIconDimensions {
     val NetworkTypeIconSpacing = 6.sp
     val RoamingIconHeightSp = 10.sp
     val RoamingIconPaddingTopSp = 1.sp
+    val HdBadgePaddingSp = 4.sp
+    // As tall as the space over the shortest bar, and up to the second one.
+    val HdHeightSp = 6.sp
+    val HdWidthSp = 9.sp
+    val HdOverlapSp = 3.sp
+    val CosHdOverlapSp = 2.5.sp
 }
