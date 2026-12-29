@@ -44,6 +44,7 @@ import com.android.systemui.res.R
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import lineageos.providers.LineageSettings
 
 object ShadeColors {
 
@@ -219,6 +220,14 @@ object ShadeColors {
      */
     private var nothingFlatPanel by mutableStateOf(false)
 
+    /** Whether Quick Settings has the ColorOS style, a snapshot state for the same reason. */
+    private var colorOsPanel by mutableStateOf(false)
+
+    private fun isColorOsPanel(context: Context): Boolean {
+        ensureObservingStyle(context)
+        return colorOsPanel
+    }
+
     /** Whether the panel is flat and opaque, with nothing on it that is made for glass. */
     @JvmStatic
     fun isNothingFlatPanel(context: Context): Boolean {
@@ -242,7 +251,10 @@ object ShadeColors {
             ModularQsStyle.fromSetting(style) == ModularQsStyle.NOTHING_OS &&
                 NothingQsPalette.fromSetting(palette) == NothingQsPalette.FLAT
         // The first read can come from a snapshot that can't be written to.
-        Snapshot.global { nothingFlatPanel = isFlat }
+        Snapshot.global {
+            nothingFlatPanel = isFlat
+            colorOsPanel = ModularQsStyle.fromSetting(style) == ModularQsStyle.COLOR_OS
+        }
     }
 
     private fun invalidateStyle() {
@@ -300,11 +312,16 @@ object ShadeColors {
      private fun shadePanelFallback(context: Context): Int {
         val isNightMode = (context.resources.configuration.uiMode and
                 Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        val useBlackTheme = Settings.Secure.getIntForUser(
-            context.contentResolver, "berry_black_theme", 0, UserHandle.USER_CURRENT
+        val useBlackTheme = LineageSettings.Secure.getIntForUser(
+            context.contentResolver, LineageSettings.Secure.BERRY_BLACK_THEME, 0,
+            UserHandle.USER_CURRENT
         ) == 1
         return if (useBlackTheme && isNightMode) {
             Color.BLACK
+        } else if (isColorOsPanel(context)) {
+            // The neutral surface. The one of the platform is tinted by the wallpaper, and so are
+            // the translucent tiles on it.
+            context.getColor(R.color.shade_panel_fallback)
         } else {
             panelColor(context, false)
         }
