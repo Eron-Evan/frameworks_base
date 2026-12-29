@@ -493,7 +493,7 @@ public class AxSpoofManager implements IAxSpoofManager {
      * stop the GMS family so it stops running on the old fingerprint, then
      * refresh shortly after so the device isn't left without a fingerprint until
      * the next hourly tick. A non-empty config is staged as it stands, so a
-     * manual import or an SynkLab edit reaches bionic the same way a refresh does.
+     * manual import or an AeonLab edit reaches bionic the same way a refresh does.
      */
     private void onPifConfigChanged() {
         final String config = getCached(Settings.Secure.SPOOF_PIF_CONFIG);
@@ -531,7 +531,7 @@ public class AxSpoofManager implements IAxSpoofManager {
 
     /**
      * Writes the default target list into a target setting that was never set,
-     * so a fresh install attests GMS and friends without anyone opening SynkLab
+     * so a fresh install attests GMS and friends without anyone opening AeonLab
      * (TrickyStoreService ignores any package that isn't listed). Only a null
      * value is seeded: an empty string means the user cleared the list on
      * purpose and is left alone.
@@ -555,7 +555,7 @@ public class AxSpoofManager implements IAxSpoofManager {
      * inotify-driven auto-target, sourced from a live PACKAGE_ADDED broadcast
      * instead of a native watcher since this already runs in system_server.
      *
-     * Does nothing while the list is empty: SynkLab seeds the default targets
+     * Does nothing while the list is empty: AeonLab seeds the default targets
      * (GMS and friends) only when the list is empty, so writing a lone package
      * here would leave those defaults unseeded. A JSON list can't be appended
      * to as text either.
@@ -753,7 +753,7 @@ public class AxSpoofManager implements IAxSpoofManager {
         toSave.put("DEVICE_INITIAL_SDK_INT",
                 PixelDeviceRepository.getInitialSdkInt(matched.device));
         toSave.put("manually_imported", false);
-        // Same channel, version and canary expiry metadata SynkLab writes, so the
+        // Same channel, version and canary expiry metadata AeonLab writes, so the
         // next refresh stays on this channel and the refetch window can work out
         // how long a canary print has left.
         PixelDeviceRepository.putProfileMetadata(toSave, matched);
@@ -774,7 +774,7 @@ public class AxSpoofManager implements IAxSpoofManager {
     /**
      * Fetches the official keybox mirror and writes it to Settings.Secure if
      * different from what's cached and structurally valid. Revocation checking
-     * is handled separately by TrickyStoreService and SynkLab.
+     * is handled separately by TrickyStoreService and AeonLab.
      */
     private void refreshKeyboxIfStale() throws Exception {
         if (mResolver == null) return;
@@ -807,7 +807,7 @@ public class AxSpoofManager implements IAxSpoofManager {
             return;
         }
 
-        // The stored value is Base64 (that's how SynkLab writes it) while the
+        // The stored value is Base64 (that's how AeonLab writes it) while the
         // download is raw XML, so compare decoded XML with decoded XML.
         String currentXml = decodeKeyboxXml(getCached(Settings.Secure.SPOOF_TRICKYSTORE_KEYBOX));
         if (currentXml != null && sha256(currentXml).equals(sha256(xml))) {
@@ -864,7 +864,7 @@ public class AxSpoofManager implements IAxSpoofManager {
      * Keeps the TrickyStore attestation patch level in step with the fingerprint
      * that was just saved. With no patch set, attestation reports the device's
      * real patch while PIF spoofs the fingerprint's, and the two disagree. Same
-     * rule as SynkLab's updatePatchDateIfSimple: only touch an empty value or a
+     * rule as AeonLab's updatePatchDateIfSimple: only touch an empty value or a
      * plain YYYY-MM-DD one, never a per-package block the user wrote.
      */
     private void updatePatchIfSimple(String patch) {
@@ -975,7 +975,7 @@ public class AxSpoofManager implements IAxSpoofManager {
      * getprop (rather than the Build class) would see the real device.
      *
      * The config is the source of truth whichever path wrote it (auto-refresh,
-     * manual import, SynkLab). A field the config doesn't carry is staged empty,
+     * manual import, AeonLab). A field the config doesn't carry is staged empty,
      * which bionic treats as unset, so it never keeps a value from an older
      * config. Like PIFork, an explicit *.build.id, *.security_patch or
      * *api_level entry wins over the matching Build field; the build id falls

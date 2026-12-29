@@ -7458,7 +7458,7 @@ message MetricsEvent {
     // Add new aosp constants above this line.
     // END OF AOSP CONSTANTS
 
-    // SynkLab
-    SYNKLAB = 4000;
+    // AeonLab
+    AEONLAB = 4000;
   }
 }

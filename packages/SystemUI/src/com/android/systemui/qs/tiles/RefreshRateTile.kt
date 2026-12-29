@@ -147,7 +147,7 @@ class RefreshRateTile @Inject constructor(
         logD("secondaryLabel = ${state.secondaryLabel}")
     }
 
-    override fun getMetricsCategory(): Int = MetricsEvent.SYNKLAB
+    override fun getMetricsCategory(): Int = MetricsEvent.AEONLAB
 
     override fun destroy() {
         settingsObserver.unobserve()

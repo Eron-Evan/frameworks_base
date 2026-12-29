@@ -7,7 +7,7 @@ package com.android.systemui.qs.panels.shared.model
 
 import androidx.compose.runtime.staticCompositionLocalOf
 
-/** The look of the Remix QS panel style, picked in SynkLab and stored in Settings.System [SETTING]. */
+/** The look of the Remix QS panel style, picked in AeonLab and stored in Settings.System [SETTING]. */
 enum class QsStyle(val value: Int) {
     STOCK(0),
     REMIX(1),

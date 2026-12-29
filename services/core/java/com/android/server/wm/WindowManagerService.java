@@ -8199,7 +8199,7 @@ public class WindowManagerService extends IWindowManager.Stub
         return 0;
     }
 
-    // The Liquid Glass switches of SynkLab, handed to SurfaceFlinger as properties.
+    // The Liquid Glass switches of AeonLab, handed to SurfaceFlinger as properties.
     private static final String LIQUID_GLASS_SETTING = "liquid_glass";
     private static final String LIQUID_GLASS_PROPERTY = "persist.sys.synkaeon.liquid_glass";
 
@@ -8245,7 +8245,7 @@ public class WindowManagerService extends IWindowManager.Stub
                 Integer.toString(Math.max(0, Math.min(200, highlight))));
     }
 
-    // SynkLab's edge highlight and blur tint (Settings.Global ax_blur_*), which
+    // AeonLab's edge highlight and blur tint (Settings.Global ax_blur_*), which
     // SurfaceFlinger draws on the glass cards it composites. See BlurFilter.cpp.
     private static final String LIQUID_GLASS_RIM_PROPERTY = "persist.sys.synkaeon.liquid_glass_rim";
     private static final String LIQUID_GLASS_AX_TINT_PROPERTY =

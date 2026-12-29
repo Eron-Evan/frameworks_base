@@ -24,7 +24,7 @@ public final class CategoryKey {
     public static final String CATEGORY_HOMEPAGE = "com.android.settings.category.ia.homepage";
 
     // Top level category.
-    public static final String CATEGORY_SYNKLAB = "com.android.settings.category.ia.synklab";
+    public static final String CATEGORY_AEONLAB = "com.android.settings.category.ia.aeonlab";
     public static final String CATEGORY_NETWORK = "com.android.settings.category.ia.wireless";
     public static final String CATEGORY_MOBILE_NETWORK =
             "com.android.settings.category.ia.mobile_network";

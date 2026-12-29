@@ -396,7 +396,7 @@ public final class PixelDeviceRepository {
     }
 
     /**
-     * Order of Play Integrity profiles, most likely to pass first. SynkLab's picker,
+     * Order of Play Integrity profiles, most likely to pass first. AeonLab's picker,
      * the default device and the auto-refresh all use it, so they can't drift.
      *  1. Expired canary prints and stable stand-ins last.
      *  2. The chain: on an RKP chain (or unknown) this device's own print first, as

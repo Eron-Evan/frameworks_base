@@ -92,7 +92,7 @@ public class TrickyStoreService {
     }
 
     // Kill switch for the background keybox revocation check (network, 24h cooldown,
-    // logging-only: it never changes keybox state). SynkLab runs its own check.
+    // logging-only: it never changes keybox state). AeonLab runs its own check.
     private static final boolean ENABLE_REVOCATION_CHECK = true;
 
     // Publish package policy atomically. An attestation cannot see half a refresh.
@@ -159,7 +159,7 @@ public class TrickyStoreService {
     // Apps that don't run integrity checks against the bootloader, so targeting them only
     // adds work: root managers and tools, and a few general Google and utility apps. Taken
     // from Tricky Addon's "unnecessary apps" list as shipped in Duck-ToolBox. Not applied
-    // to an existing target list, only offered by SynkLab's picker and skipped when
+    // to an existing target list, only offered by AeonLab's picker and skipped when
     // AxSpoofManager auto-targets a new install. Xposed managers are in XPOSED_PACKAGES.
     public static final java.util.Set<String> UNNECESSARY_PACKAGES = java.util.Set.of(
             // Root managers
@@ -197,7 +197,7 @@ public class TrickyStoreService {
     // Further packages AxSpoofManager skips when auto-targeting a new install: app stores,
     // root and system tools and proxy clients, none of which run integrity checks. Compiled
     // from the exclude lists of Targeter and Tricky Addon Enhanced. Like UNNECESSARY_PACKAGES
-    // this never touches an existing target list or SynkLab's picker.
+    // this never touches an existing target list or AeonLab's picker.
     public static final java.util.Set<String> AUTO_TARGET_EXCLUDED_PACKAGES = java.util.Set.of(
             // App stores
             "com.looker.droidify",
@@ -249,8 +249,8 @@ public class TrickyStoreService {
     // Default TrickyStore targets, in the same syntax as SPOOF_TRICKYSTORE_TARGET:
     // "pkg" is AUTO, "pkg?" leaf hack, "pkg!" cert generation, "pkg-" skip.
     // AxSpoofManager writes this into a target setting that was never set, so a
-    // fresh install attests GMS and friends without anyone opening SynkLab, and
-    // SynkLab's reset and app picker read the same list rather than keeping a copy.
+    // fresh install attests GMS and friends without anyone opening AeonLab, and
+    // AeonLab's reset and app picker read the same list rather than keeping a copy.
     public static final String DEFAULT_TARGET_LIST = String.join("\n",
             "android",
             // GMS and friends, AUTO mode

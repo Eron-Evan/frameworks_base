@@ -142,7 +142,7 @@ public class LocaleTile extends QSTileImpl<State> {
 
     @Override
     public int getMetricsCategory() {
-        return MetricsEvent.SYNKLAB;
+        return MetricsEvent.AEONLAB;
     }
 
     @Override
