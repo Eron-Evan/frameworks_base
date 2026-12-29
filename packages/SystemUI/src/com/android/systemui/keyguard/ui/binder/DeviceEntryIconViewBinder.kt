@@ -47,6 +47,7 @@ import com.android.systemui.qs.shared.style.GlassRimDrawable
 import com.android.systemui.qs.shared.style.LockscreenGlass
 import com.android.systemui.qs.shared.style.ShadeGlassState
 import com.android.systemui.res.R
+import com.android.systemui.scene.shared.flag.SceneContainerFlag
 import com.android.systemui.shared.system.BlurUtils.isLockscreenBlurEnabled
 import com.android.systemui.statusbar.VibratorHelper
 import com.android.systemui.tuner.TunerService
@@ -458,9 +459,13 @@ object DeviceEntryIconViewBinder {
                         bgView.addOnLayoutChangeListener(layoutChangeListener)
                         // The blur region only knows the drawable's own alpha: follow the alpha
                         // the icon is really drawn with (keyguard root fade on unlock, shade
-                        // drag) so the blur does not outlive the icon.
+                        // drag) so the blur does not outlive the icon. In the scene container
+                        // only blurDrawableAlpha below knows that alpha.
                         val blurAlphaSync =
-                            BackgroundBlurAlphaSync(bgView) {
+                            BackgroundBlurAlphaSync(
+                                    bgView,
+                                    followAlpha = !SceneContainerFlag.isEnabled,
+                                ) {
                                     bgView.background as? BackgroundBlurDrawable
                                 }
                                 .start()
