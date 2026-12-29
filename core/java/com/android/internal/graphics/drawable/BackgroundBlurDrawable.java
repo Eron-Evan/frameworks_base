@@ -39,6 +39,7 @@ import android.util.Log;
 import android.util.LongSparseArray;
 import android.view.BlurRegion;
 import android.view.RoundedRectBlurRegion;
+import android.view.View;
 import android.view.ViewRootImpl;
 
 import com.android.internal.R;
@@ -319,7 +320,14 @@ public final class BackgroundBlurDrawable extends Drawable {
         // Maintains a list of all *visible* blur drawables. Confined to  UI thread
         private final ArraySet<BackgroundBlurDrawable> mDrawables = new ArraySet();
         @GuardedBy("mRtLock")
-        private final LongSparseArray<ArraySet<Runnable>> mFrameRtUpdates = new LongSparseArray();
+        private final LongSparseArray<ArrayList<Runnable>> mFrameRtUpdates =
+                new LongSparseArray<>();
+        // Hash of the positions last sent.
+        @GuardedBy("mRtLock")
+        private int mLastPositions = 0;
+        // Whether the next frame sends the regions even if nothing changed in them.
+        @GuardedBy("mRtLock")
+        private boolean mResend = false;
         @GuardedBy("mRtLock")
         private long mLastFrameNumber = 0;
         @GuardedBy("mRtLock")
@@ -394,9 +402,11 @@ public final class BackgroundBlurDrawable extends Drawable {
                         mLastFrameNumber = frame;
                         mLastFrameDrawables = drawablesForNextFrame;
                         mLastFrameBlurRegions = blurRegionsForNextFrame;
+                        final boolean resend = mResend;
+                        mResend = false;
                         handleDispatchBlurTransactionLocked(
                                 frame, drawablesForNextFrame, blurRegionsForNextFrame,
-                                hasUiUpdates);
+                                hasUiUpdates || resend);
                     }
                 });
             }
@@ -407,9 +417,10 @@ public final class BackgroundBlurDrawable extends Drawable {
             // One of the blur region's position has changed, so we have to send an updated list
             // of blur regions to SurfaceFlinger for this frame.
             synchronized (mRtLock) {
-                ArraySet<Runnable> frameRtUpdates = mFrameRtUpdates.get(frameNumber);
+                // In the order they came, the last position of a drawable is the one that counts.
+                ArrayList<Runnable> frameRtUpdates = mFrameRtUpdates.get(frameNumber);
                 if (frameRtUpdates == null) {
-                    frameRtUpdates = new ArraySet<>();
+                    frameRtUpdates = new ArrayList<>();
                     mFrameRtUpdates.put(frameNumber, frameRtUpdates);
                 }
                 frameRtUpdates.add(update);
@@ -513,10 +524,10 @@ public final class BackgroundBlurDrawable extends Drawable {
             // Here, we apply all updates for frames <= frameNumber in case some previous update
             // has been missed. This also protects mFrameRtUpdates from memory leaks.
             while (mFrameRtUpdates.size() != 0 && mFrameRtUpdates.keyAt(0) <= frameNumber) {
-                final ArraySet<Runnable> frameUpdates = mFrameRtUpdates.valueAt(0);
+                final ArrayList<Runnable> frameUpdates = mFrameRtUpdates.valueAt(0);
                 mFrameRtUpdates.removeAt(0);
                 for (int i = 0; i < frameUpdates.size(); i++) {
-                    frameUpdates.valueAt(i).run();
+                    frameUpdates.get(i).run();
                 }
             }
 
@@ -564,6 +575,28 @@ public final class BackgroundBlurDrawable extends Drawable {
                     getBlurRegionsForFrameLocked(frameNumber, drawables, blurRegions, forceUpdate);
             if (filteredBlurRegions != null) {
                 mViewRoot.dispatchBlurRegions(filteredBlurRegions, frameNumber);
+                resendIfMovedLocked(drawables);
+            }
+        }
+
+        /**
+         * Sends the regions again with the frame after a move. Nothing draws after the last one,
+         * so regions that missed it would stay where they were until something else changes them.
+         */
+        @GuardedBy("mRtLock")
+        private void resendIfMovedLocked(BackgroundBlurDrawable[] drawables) {
+            int positions = 1;
+            for (BackgroundBlurDrawable drawable : drawables) {
+                positions = 31 * positions + drawable.mRect.hashCode();
+            }
+            if (mLastPositions == positions) {
+                return;
+            }
+            mLastPositions = positions;
+            mResend = true;
+            final View view = mViewRoot.getView();
+            if (view != null) {
+                view.postInvalidateOnAnimation();
             }
         }
     }
