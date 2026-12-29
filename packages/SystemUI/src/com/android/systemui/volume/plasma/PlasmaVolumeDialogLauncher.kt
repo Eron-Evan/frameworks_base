@@ -332,7 +332,7 @@ constructor(
                 if (muted) R.drawable.ic_volume_ringer_mute else R.drawable.ic_volume_ringer
             AudioManager.STREAM_NOTIFICATION -> R.drawable.ic_notifications_active
             AudioManager.STREAM_ALARM -> R.drawable.ic_volume_alarm
-            AudioManager.STREAM_VOICE_CALL -> R.drawable.ic_phone_expressive
+            AudioManager.STREAM_VOICE_CALL -> R.drawable.ic_call
             STREAM_BLUETOOTH_SCO -> R.drawable.ic_volume_bt_sco
             AudioManager.STREAM_ACCESSIBILITY -> R.drawable.ic_volume_accessibility
             else ->

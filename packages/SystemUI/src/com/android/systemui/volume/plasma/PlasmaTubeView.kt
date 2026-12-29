@@ -134,6 +134,34 @@ internal class PlasmaTubeView(
         onLevel(current, at)
     }
 
+    fun isAtIcon(localY: Float): Boolean {
+        val bottom = if (tube.isEmpty) height.toFloat() else tube.bottom
+        return localY >= bottom - width
+    }
+
+    fun tap(localY: Float) {
+        val current = what ?: return
+        if (current.most <= 0) return
+        removeCallbacks(settleRunnable)
+        val top = if (tube.isEmpty) 0f else tube.top
+        val bottom = if (tube.isEmpty) height.toFloat() else tube.bottom
+        val span = max(1f, bottom - top)
+        val least = current.least.toFloat() / current.most
+        val next = ((bottom - localY) / span).coerceIn(least, 1f)
+        val at = current.at(next)
+        val snapped = (at.toFloat() / current.most).coerceIn(0f, 1f)
+        if (at == current.level && snapped == level.target) return
+        if (next == least || next == 1f) {
+            performHapticFeedback(HapticFeedbackConstants.SEGMENT_TICK)
+        } else {
+            performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+        }
+        splash(snapped - level.value)
+        level.springTo(snapped, FILL_MS * pace)
+        onLevel(current, at)
+        postDelayed(settleRunnable, ANSWER_MS)
+    }
+
     fun release() {
         if (!dragging) return
         dragging = false
@@ -261,7 +289,21 @@ internal class PlasmaTubeView(
         } else {
             icon.colorFilter = PorterDuffColorFilter(color or 0xFF000000.toInt(), PorterDuff.Mode.SRC_IN)
             icon.alpha = Color.alpha(color)
-            icon.setBounds(0, 0, size.roundToInt(), size.roundToInt())
+            val intrinsicW = icon.intrinsicWidth
+            val intrinsicH = icon.intrinsicHeight
+            val drawW: Int
+            val drawH: Int
+            if (intrinsicW > 0 && intrinsicH > 0) {
+                val scale = size / max(intrinsicW, intrinsicH)
+                drawW = (intrinsicW * scale).roundToInt()
+                drawH = (intrinsicH * scale).roundToInt()
+            } else {
+                drawW = size.roundToInt()
+                drawH = size.roundToInt()
+            }
+            val left = ((size - drawW) / 2f).roundToInt()
+            val top = ((size - drawH) / 2f).roundToInt()
+            icon.setBounds(left, top, left + drawW, top + drawH)
             icon.draw(canvas)
         }
         canvas.restore()
@@ -294,7 +336,10 @@ internal class PlasmaTubeView(
                 }
                 drag(down)
             }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> release()
+            MotionEvent.ACTION_UP -> {
+                if (dragging) release() else tap(event.y)
+            }
+            MotionEvent.ACTION_CANCEL -> release()
         }
         return true
     }

@@ -40,8 +40,8 @@ import kotlin.math.roundToInt
 
 /**
  * Edge-flowing plasma volume bar: the screen edge pours inward like thick black liquid holding a
- * glass tube that fills and sloshes with the volume level. Pulling or tapping expands all streams
- * and the ringer mode selector.
+ * glass tube that fills and sloshes with the volume level. Pulling or tapping the icon expands all
+ * streams and the ringer mode selector; tapping elsewhere on the tube adjusts the volume.
  */
 @SuppressLint("ViewConstructor")
 internal class PlasmaVolumeView(
@@ -567,7 +567,8 @@ internal class PlasmaVolumeView(
                 if (pressed) reach(event.y)
             }
             MotionEvent.ACTION_MOVE -> move(event.y)
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> end(action == MotionEvent.ACTION_UP)
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                end(action == MotionEvent.ACTION_UP, event.y)
         }
         return true
     }
@@ -604,16 +605,21 @@ internal class PlasmaVolumeView(
         open.set(min(1f, pulled / (wide() - narrow())))
     }
 
-    private fun end(up: Boolean) {
+    private fun end(up: Boolean, y: Float) {
         val tapped = up && pressed && !dragging && !pulling
         val wasPulled = pulling
         val far = inwards()
         val speed = if (wasPulled) (if (right) -1f else 1f) * finger.speedRight() else 0f
         letGo()
         finger.lift()
-        if (tapped) {
-            performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
-            unfold(0f)
+        if (tapped && tubes.isNotEmpty()) {
+            val tube = tubes[0]
+            if (tube.isAtIcon(y - tube.y)) {
+                performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                unfold(0f)
+            } else {
+                tube.tap(y - tube.y)
+            }
         } else if (wasPulled) {
             val each = (speed / max(1f, wide() - narrow())).coerceIn(-FASTEST, FASTEST)
             if (up && (far > dp(ENOUGH_DP) || speed > dp(THROW_DP)) && speed > -dp(THROW_DP)) {
