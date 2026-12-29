@@ -8,6 +8,7 @@ package com.android.systemui.qs.panels.ui.compose
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,6 +41,7 @@ import com.android.systemui.res.R
 private val EditButtonWidth = 62.dp
 private val EditButtonHeight = 34.dp
 private val ActionButtonSize = 48.dp
+internal val ModularQsSideToolbarWidth = ActionButtonSize
 private val RoundButtonSize = 40.dp
 private val ActionIconSize = 24.dp
 
@@ -76,6 +78,29 @@ internal fun ModularQsToolbar(viewModel: ToolbarViewModel, modifier: Modifier = 
             }
             ToolbarAction(viewModel.powerButtonViewModel, isRound, Modifier.sysuiResTag("pm_lite"))
         }
+    }
+}
+
+/** The buttons of [ModularQsToolbar] below each other, at the side of the panel in landscape. */
+@Composable
+internal fun ModularQsSideToolbar(viewModel: ToolbarViewModel, modifier: Modifier = Modifier) {
+    val editViewModel =
+        rememberViewModel("ModularQsSideToolbar") {
+            viewModel.editModeButtonViewModelFactory.create()
+        }
+    val isRound = LocalModularQsLook.current.toolbar == ModularQsToolbarLook.ROUND
+    Column(
+        modifier.width(ModularQsSideToolbarWidth),
+        Arrangement.spacedBy(if (isRound) 10.dp else 0.dp),
+        Alignment.CenterHorizontally,
+    ) {
+        if (editViewModel.isEditButtonVisible) {
+            EditAction({ editViewModel.onButtonClick() }, isRound)
+        }
+        viewModel.settingsButtonViewModel?.let {
+            ToolbarAction(it, isRound, Modifier.sysuiResTag("settings_button_container"))
+        }
+        ToolbarAction(viewModel.powerButtonViewModel, isRound, Modifier.sysuiResTag("pm_lite"))
     }
 }
 

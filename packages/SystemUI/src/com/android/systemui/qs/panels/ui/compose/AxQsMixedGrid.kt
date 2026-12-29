@@ -20,10 +20,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height as layoutHeight
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -119,42 +121,40 @@ internal fun ContentScope.AxQsMixedGrid(
             .filterNot(controlIds.toSet()::contains)
             .takeIf { !compact || hasTilesCard }
             .orEmpty()
-    val controlItems: List<AxQsGridItem<AxQsGridValue>> =
-        fitAxQsGridItems(
-            controlIds.map { id ->
-                when (val value = values.getValue(id)) {
-                    is AxQsGridValue.Tile ->
-                        AxQsGridItem<AxQsGridValue>(
-                            id = id,
-                            span =
-                                axQsViewModel
-                                    .span(id, AxQsSpan.TileDefault)
-                                    .coerceForControlTile(controlColumns),
-                            minSpan = AxQsSpan.ControlTileMin,
-                            maxSpan = AxQsSpan.controlTileMax(controlColumns),
-                            value = value,
-                            position = controlPositions[id],
-                        )
-                    is AxQsGridValue.Control -> {
-                        val spans = value.control.spans(controlColumns)
-                        AxQsGridItem<AxQsGridValue>(
-                            id = id,
-                            span =
-                                value.control.coerceSpan(
-                                    axQsViewModel.span(id, spans.default),
-                                    controlColumns,
-                                ),
-                            minSpan = spans.min,
-                            maxSpan = spans.max,
-                            value = value,
-                            position = controlPositions[id],
-                        )
-                    }
+    val allControlItems: List<AxQsGridItem<AxQsGridValue>> =
+        controlIds.map { id ->
+            when (val value = values.getValue(id)) {
+                is AxQsGridValue.Tile ->
+                    AxQsGridItem<AxQsGridValue>(
+                        id = id,
+                        span =
+                            axQsViewModel
+                                .span(id, AxQsSpan.TileDefault)
+                                .coerceForControlTile(controlColumns),
+                        minSpan = AxQsSpan.ControlTileMin,
+                        maxSpan = AxQsSpan.controlTileMax(controlColumns),
+                        value = value,
+                        position = controlPositions[id],
+                    )
+                is AxQsGridValue.Control -> {
+                    val spans = value.control.spans(controlColumns)
+                    AxQsGridItem<AxQsGridValue>(
+                        id = id,
+                        span =
+                            value.control.coerceSpan(
+                                axQsViewModel.span(id, spans.default),
+                                controlColumns,
+                            ),
+                        minSpan = spans.min,
+                        maxSpan = spans.max,
+                        value = value,
+                        position = controlPositions[id],
+                    )
                 }
-            },
-            controlColumns,
-            if (compact) COMPACT_ROWS else null,
-        )
+            }
+        }
+    val controlItems =
+        fitAxQsGridItems(allControlItems, controlColumns, if (compact) COMPACT_ROWS else null)
     val tileItems: List<AxQsGridItem<AxQsGridValue>> =
         tileIds.map { id ->
             AxQsGridItem<AxQsGridValue>(
@@ -174,7 +174,8 @@ internal fun ContentScope.AxQsMixedGrid(
             .orEmpty()
     val bluetoothTile = tiles.firstOrNull { it.spec.spec == BLUETOOTH_TILE_SPEC }
     val visibleTiles =
-        ((controlItems + tileItems).mapNotNull { (it.value as? AxQsGridValue.Tile)?.viewModel } +
+        // The wide layout can have more in the rows above the notifications.
+        ((allControlItems + tileItems).mapNotNull { (it.value as? AxQsGridValue.Tile)?.viewModel } +
                 connectivityTiles)
             .distinct()
 
@@ -225,6 +226,39 @@ internal fun ContentScope.AxQsMixedGrid(
 
     val look = LocalModularQsLook.current
     BoxWithConstraints(modifier.fillMaxWidth()) {
+        if (maxWidth + inset * 2 >= WideMinWidth) {
+            if (compact) {
+                AxQsWideCompactGrid(maxWidth, allControlItems, controlColumns, itemContent)
+            } else {
+                AxQsWideGrid(
+                    width = maxWidth,
+                    controlItems = controlItems,
+                    controlColumns = controlColumns,
+                    tileItems = tileItems.takeUnless { hasTilesCard }.orEmpty(),
+                    tileColumns = tileColumns,
+                    tileRows = axQsViewModel.style.tileRows,
+                    showTileLabels = showTileLabels,
+                    toolbar = { ModularQsSideToolbar(toolbarViewModel) },
+                    media = {
+                        if (
+                            AxQsControl.MEDIA.id !in controlIds &&
+                                listening() &&
+                                mediaViewModel.hasVisibleSessions(AxMediaSurface.CONTROL)
+                        ) {
+                            AxMediaPanel(
+                                viewModel = mediaViewModel,
+                                span = AxQsSpan(controlColumns, 2),
+                                mediaViewModelFactory = mediaViewModelFactory,
+                                modifier =
+                                    Modifier.fillMaxWidth().layoutHeight(nonQsGridMediaHeight),
+                            )
+                        }
+                    },
+                    content = itemContent,
+                )
+            }
+            return@BoxWithConstraints
+        }
         val sidePadding =
             ((maxWidth + inset * 2) * look.sidePaddingFraction - inset).coerceAtLeast(0.dp)
         val gridWidth = (maxWidth - sidePadding * 2).coerceAtLeast(0.dp)
@@ -300,6 +334,140 @@ internal fun ContentScope.AxQsMixedGrid(
         }
     }
 }
+
+/**
+ * The open panel in landscape: the controls and the tiles next to each other with cells as large as
+ * in portrait, instead of a portrait grid stretched to the width of the screen.
+ */
+@Composable
+private fun AxQsWideGrid(
+    width: Dp,
+    controlItems: List<AxQsGridItem<AxQsGridValue>>,
+    controlColumns: Int,
+    tileItems: List<AxQsGridItem<AxQsGridValue>>,
+    tileColumns: Int,
+    tileRows: Int?,
+    showTileLabels: Boolean,
+    toolbar: @Composable () -> Unit,
+    media: @Composable () -> Unit,
+    content: @Composable (AxQsGridItem<AxQsGridValue>) -> Unit,
+) {
+    val spacing = AxTileDefaults.TileSpacing * LocalTileScale.current
+    val orderedItems = axQsItemsInDisplayOrder(controlItems, controlColumns)
+    val (cardItems, otherItems) = orderedItems.partition { it.id == AxQsControl.TILES.id }
+    val sideControls = if (cardItems.isEmpty()) controlItems else otherItems
+    val sideBySide =
+        sideControls.isNotEmpty() &&
+            (cardItems.isNotEmpty() || tileItems.isNotEmpty()) &&
+            axQsGridRowCount(sideControls, controlColumns, null) <= WIDE_MAX_ROWS
+    // The controls that don't fit next to the tiles take the whole width above them instead.
+    val columns = if (sideBySide) controlColumns else controlColumns * 2
+    val otherColumns =
+        when {
+            !sideBySide -> 0
+            cardItems.isNotEmpty() -> controlColumns
+            else -> tileColumns
+        }
+    val gaps = PaneSpacing + if (sideBySide) PaneSpacing else 0.dp
+    val cellWidth =
+        wideCellWidth(
+            width = width - ModularQsSideToolbarWidth - gaps,
+            columns = columns + otherColumns,
+            spacings = columns - 1 + (otherColumns - 1).coerceAtLeast(0),
+            spacing = spacing,
+        )
+    val rowHeight = cellWidth / LocalModularQsLook.current.cellAspect
+    val controls: @Composable (List<AxQsGridItem<AxQsGridValue>>) -> Unit = { items ->
+        AxQsGrid(
+            items = items,
+            columns = columns,
+            rowHeight = rowHeight,
+            spacing = spacing,
+            modifier = Modifier.fillMaxWidth(),
+            content = content,
+        )
+    }
+    val tiles: @Composable (Int) -> Unit = { columnCount ->
+        AxQsTileGrid(
+            items = tileItems,
+            columns = columnCount,
+            rows = tileRows,
+            spacing = spacing,
+            showLabels = showTileLabels,
+            circleCells = true,
+            modifier = Modifier.fillMaxWidth(),
+            content = content,
+            label = { item ->
+                (item.value as? AxQsGridValue.Tile)?.let { AxTileGridLabel(it.viewModel) }
+            },
+        )
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(PaneSpacing, Alignment.CenterHorizontally),
+    ) {
+        toolbar()
+        Column(
+            modifier = Modifier.width(cellWidth * columns + spacing * (columns - 1)),
+            verticalArrangement = Arrangement.spacedBy(spacing),
+        ) {
+            media()
+            if (sideBySide) {
+                controls(sideControls)
+            } else {
+                if (orderedItems.isNotEmpty()) controls(orderedItems)
+                if (tileItems.isNotEmpty()) tiles(tileColumns * 2)
+            }
+        }
+        if (sideBySide) {
+            Box(Modifier.width(cellWidth * otherColumns + spacing * (otherColumns - 1))) {
+                if (cardItems.isNotEmpty()) controls(cardItems) else tiles(tileColumns)
+            }
+        }
+    }
+}
+
+/** The rows above the notifications in landscape: a single one, unless something is higher. */
+@Composable
+private fun AxQsWideCompactGrid(
+    width: Dp,
+    controlItems: List<AxQsGridItem<AxQsGridValue>>,
+    controlColumns: Int,
+    content: @Composable (AxQsGridItem<AxQsGridValue>) -> Unit,
+) {
+    val spacing = AxTileDefaults.TileSpacing * LocalTileScale.current
+    val orderedItems = axQsItemsInDisplayOrder(controlItems, controlColumns)
+    val isSingleRow = orderedItems.all { it.span.rows == 1 }
+    val maxColumns =
+        if (!isSingleRow && canFitAxQsGridItems(orderedItems, controlColumns, COMPACT_ROWS)) {
+            controlColumns
+        } else {
+            controlColumns * 2
+        }
+    val items =
+        fitAxQsGridItems(orderedItems, maxColumns, if (isSingleRow) 1 else COMPACT_ROWS)
+    if (items.isEmpty()) return
+    val columns = items.maxOf { (it.position?.column ?: 0) + it.span.columns }
+    val cellWidth = wideCellWidth(width, columns, columns - 1, spacing)
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        AxQsGrid(
+            items = items,
+            columns = columns,
+            rowHeight = cellWidth / LocalModularQsLook.current.cellAspect,
+            spacing = spacing,
+            modifier = Modifier.width(cellWidth * columns + spacing * (columns - 1)),
+            content = content,
+        )
+    }
+}
+
+/** The width of a cell in landscape, at most that of a cell in portrait. */
+@Composable
+private fun wideCellWidth(width: Dp, columns: Int, spacings: Int, spacing: Dp): Dp =
+    ((width - spacing * spacings) / columns).coerceIn(
+        0.dp,
+        AxTileDefaults.TileHeight * LocalTileScale.current,
+    )
 
 @Composable
 private fun ContentScope.AxLiveTile(
@@ -419,6 +587,11 @@ private fun AxTileGridLabel(tile: TileViewModel) {
 }
 
 private const val COMPACT_ROWS = 2
+
+/** From this width on, the grid of the full screen shade is laid out for landscape. */
+private val WideMinWidth = 600.dp
+private const val WIDE_MAX_ROWS = 4
+private val PaneSpacing = 20.dp
 
 private val CONTROL_ELEMENTS =
     AxQsControl.entries.associateWith { control ->

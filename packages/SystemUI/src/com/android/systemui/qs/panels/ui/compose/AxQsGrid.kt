@@ -249,6 +249,18 @@ fun <T> axQsGridRowCount(
     maxRows: Int?,
 ): Int = packItems(items, columns, maxRows).maxOfOrNull { it.row + it.item.span.rows } ?: 0
 
+/**
+ * The items in the order they are seen in with [columns] columns. The positions are dropped, as they
+ * are for that number of columns only.
+ */
+fun <T> axQsItemsInDisplayOrder(
+    items: List<AxQsGridItem<T>>,
+    columns: Int,
+): List<AxQsGridItem<T>> =
+    packItems(items, columns, maxRows = null)
+        .sortedWith(compareBy({ it.row }, { it.column }))
+        .map { it.item.copy(position = null) }
+
 /** The tiles that are not controls, in pages of [rows] rows, or all at once without it. */
 @Composable
 fun <T> AxQsTileGrid(
