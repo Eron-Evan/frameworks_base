@@ -34,6 +34,12 @@
     <bool name="config_notificationShadeOnTopEnd">false</bool>
 
     <!--
+    Whether Quick Settings and its swipe are at the start of the screen and notifications at the
+    end. Only used in Dual Shade mode.
+    -->
+    <bool name="config_dualShadeSidesSwapped">false</bool>
+
+    <!--
     Whether Dual Shade should be enabled in the absence of an explicit preference set by the user.
     -->
     <bool name="config_dualShadeEnabledByDefault">true</bool>

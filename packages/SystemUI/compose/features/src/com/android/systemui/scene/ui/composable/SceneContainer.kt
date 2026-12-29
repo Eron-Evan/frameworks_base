@@ -486,15 +486,24 @@ private fun rememberSwipeSourceDetector(
     val localResources = LocalResources.current
     val ltrSplitRatio =
         ResourcesCompat.getFloat(localResources, R.dimen.config_invocationGestureSplitRatio)
+    val sidesSwapped = localResources.getBoolean(R.bool.config_dualShadeSidesSwapped)
 
-    return remember(statusBarHeightPx, useSplitEdgeGesture, layoutDirection, ltrSplitRatio) {
+    return remember(
+        statusBarHeightPx,
+        useSplitEdgeGesture,
+        layoutDirection,
+        ltrSplitRatio,
+        sidesSwapped,
+    ) {
         val dynamicSizeEdgeDetector = DynamicSizeEdgeDetector { statusBarHeightPx }
         if (useSplitEdgeGesture) {
             val resolvedSplitRatio =
-                if (layoutDirection == LayoutDirection.Ltr) ltrSplitRatio else 1 - ltrSplitRatio
+                if ((layoutDirection == LayoutDirection.Ltr) != sidesSwapped) ltrSplitRatio
+                else 1 - ltrSplitRatio
             SceneContainerSwipeDetector(
                 dynamicSizeEdgeDetector = dynamicSizeEdgeDetector,
                 invocationGestureSplitRatio = resolvedSplitRatio,
+                swapTopEdgeHalves = sidesSwapped,
             )
         } else {
             dynamicSizeEdgeDetector

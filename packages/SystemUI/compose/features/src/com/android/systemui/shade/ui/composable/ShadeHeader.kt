@@ -596,6 +596,8 @@ fun ContentScope.OverlayShadeHeader(
                 dimensionResource(R.dimen.overlay_panel_margin_horizontal)
             ShadeDimens.Notifications.horizontalAlignment == Alignment.Start ->
                 ShadeDimens.Notifications.margins.calculateStartPadding(layoutDirection)
+            ShadeDimens.QuickSettings.horizontalAlignment == Alignment.Start ->
+                ShadeDimens.QuickSettings.margins.calculateStartPadding(layoutDirection)
             // When both shades are end-aligned, their start margin is measured from the middle of
             // the screen, so shouldn't be used here. Instead, assume the margin from the end of the
             // screen should be symmetrical.
@@ -603,7 +605,12 @@ fun ContentScope.OverlayShadeHeader(
         }.coerceAtLeast(minPadding)
     val marginEnd =
         if (Flags.unifiedShadeDimensions()) {
-                ShadeDimens.QuickSettings.margins.calculateEndPadding(layoutDirection)
+                // The panel that is at the end has the margin from that edge.
+                val panel =
+                    if (ShadeDimens.QuickSettings.horizontalAlignment == Alignment.Start)
+                        ShadeDimens.Notifications
+                    else ShadeDimens.QuickSettings
+                panel.margins.calculateEndPadding(layoutDirection)
             } else {
                 dimensionResource(R.dimen.overlay_panel_margin_horizontal)
             }

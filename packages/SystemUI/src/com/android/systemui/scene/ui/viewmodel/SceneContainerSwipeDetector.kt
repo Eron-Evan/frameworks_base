@@ -122,6 +122,8 @@ sealed class SceneContainerArea(private val resolveArea: (LayoutDirection) -> Re
 class SceneContainerSwipeDetector(
     private val dynamicSizeEdgeDetector: DynamicSizeEdgeDetector,
     private val invocationGestureSplitRatio: Float,
+    /** Whether the halves of the top edge trade places. */
+    private val swapTopEdgeHalves: Boolean = false,
 ) : SwipeSourceDetector {
 
     init {
@@ -143,7 +145,8 @@ class SceneContainerSwipeDetector(
             Edge.Resolved.Bottom -> SceneContainerArea.Resolved.BottomEdge
             Edge.Resolved.Right -> SceneContainerArea.Resolved.RightEdge
             Edge.Resolved.Top -> {
-                if (position.x < layoutSize.width * invocationGestureSplitRatio) {
+                val isLeft = position.x < layoutSize.width * invocationGestureSplitRatio
+                if (isLeft != swapTopEdgeHalves) {
                     SceneContainerArea.Resolved.TopEdgeLeftHalf
                 } else {
                     SceneContainerArea.Resolved.TopEdgeRightHalf

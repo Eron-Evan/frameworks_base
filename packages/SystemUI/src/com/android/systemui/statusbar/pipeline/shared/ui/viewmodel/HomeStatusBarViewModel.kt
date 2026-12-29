@@ -666,7 +666,8 @@ constructor(
             displayId = thisDisplayId,
             statusBarWidth = statusBarWidth,
             shadeInvocationSplitRatio = shadeInvocationSplitRatio,
-            isRtl = isRtl,
+            // Notifications are measured from the other side when the panels are swapped.
+            isRtl = isRtl != resources.getBoolean(R.bool.config_dualShadeSidesSwapped),
         )
     }
 

@@ -108,7 +108,9 @@ constructor(
         isDualShadeEnabledByDefault = resources.getBoolean(R.bool.config_dualShadeEnabledByDefault)
         useDualShadeSetting =
             resources.getBoolean(com.android.settingslib.R.bool.config_useDualShadeSetting)
-        isNotificationShadeOnTopEnd = resources.getBoolean(R.bool.config_notificationShadeOnTopEnd)
+        isNotificationShadeOnTopEnd =
+            resources.getBoolean(R.bool.config_notificationShadeOnTopEnd) ||
+                resources.getBoolean(R.bool.config_dualShadeSidesSwapped)
 
         legacyUseSplitShade =
             resources.getBoolean(R.bool.config_use_split_notification_shade) ||
