@@ -24,6 +24,7 @@ import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.util.Log;
 import android.view.MotionEvent;
+import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -149,7 +150,7 @@ final class ComposeTabBar {
     }
 
     boolean update() {
-        if (mView.getParent() != mHost || !mView.isShown()) return false;
+        if (mView.getParent() != mHost || !mView.isShown() || hasSurface(mView)) return false;
         AccessibilityNodeProvider provider = mView.getAccessibilityNodeProvider();
         if (provider == null) return false;
         AccessibilityNodeInfo node = provider.createAccessibilityNodeInfo(mBarId);
@@ -240,9 +241,23 @@ final class ComposeTabBar {
         return true;
     }
 
+    /**
+     * Whether there is a SurfaceView in the view. The bar draws the view a second time, scaled to
+     * the capsule, and the surface would follow that: all of the app gets smaller, as Flutter apps
+     * draw into one.
+     */
+    private static boolean hasSurface(View view) {
+        if (view instanceof SurfaceView) return true;
+        if (!(view instanceof ViewGroup group)) return false;
+        for (int i = group.getChildCount() - 1; i >= 0; i--) {
+            if (hasSurface(group.getChildAt(i))) return true;
+        }
+        return false;
+    }
+
     static ComposeTabBar find(View view, boolean floatOver) {
         AccessibilityNodeProvider provider = view.getAccessibilityNodeProvider();
-        if (provider == null || view.getWidth() == 0) return null;
+        if (provider == null || view.getWidth() == 0 || hasSurface(view)) return null;
         if (!(view.getParent() instanceof ViewGroup)) return null;
         ViewGroup host = (ViewGroup) view.getParent();
         if (host.getLayoutParams() == null || !(host.getParent() instanceof ViewGroup)) {
