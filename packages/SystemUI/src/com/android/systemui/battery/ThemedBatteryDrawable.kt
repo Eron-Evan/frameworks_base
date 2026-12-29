@@ -254,10 +254,10 @@ open class ThemedBatteryDrawable(private val context: Context, frameColor: Int) 
             unifiedPath.op(levelPath, Path.Op.UNION)
         }
 
-        val wantsText = showPercent && batteryLevel < 100 &&
-                (!charging || percentWhileChargingAllowed)
         val isKnockoutText = textStyleMode == TEXT_STYLE_KNOCKOUT_CENTERED ||
                 textStyleMode == TEXT_STYLE_KNOCKOUT_OFFSET
+        val wantsText = showPercent && (batteryLevel < 100 || isKnockoutText) &&
+                (!charging || percentWhileChargingAllowed)
 
         fillPaint.color = levelColor
 
@@ -347,13 +347,15 @@ open class ThemedBatteryDrawable(private val context: Context, frameColor: Int) 
         val label = batteryLevel.toString()
         if (label.isEmpty()) return
 
+        val glyphPadding =
+                if (knockout) INTER_KNOCKOUT_GLYPH_PADDING else INTER_GLYPH_PADDING
         var totalGlyphWidth = 0f
         var maxGlyphHeight = 0f
         for (i in label.indices) {
             val d = label[i] - '0'
             if (d !in 0..9) continue
             val g = digitGlyphs[d]
-            if (i > 0) totalGlyphWidth += INTER_GLYPH_PADDING
+            if (i > 0) totalGlyphWidth += glyphPadding
             totalGlyphWidth += g.width
             if (g.height > maxGlyphHeight) maxGlyphHeight = g.height
         }
@@ -398,6 +400,7 @@ open class ThemedBatteryDrawable(private val context: Context, frameColor: Int) 
 
         val sizeFraction =
                 if (textSizeOverride > 0) textSizeOverride / 100f
+                else if (knockout) KNOCKOUT_GLYPH_SIZE_FRACTION
                 else DEFAULT_GLYPH_SIZE_FRACTION
         val targetH = pbHeight * sizeFraction
         val targetWBudget = availableWidth * GLYPH_WIDTH_BUDGET_FRACTION
@@ -419,8 +422,13 @@ open class ThemedBatteryDrawable(private val context: Context, frameColor: Int) 
         if (knockout) {
             glyphPaint.xfermode = knockoutXfermode
             glyphPaint.color = Color.BLACK
+            // Cut the outline out too, for bolder digits
+            glyphPaint.style = Paint.Style.FILL_AND_STROKE
+            glyphPaint.strokeWidth = KNOCKOUT_GLYPH_STROKE
+            glyphPaint.strokeJoin = Paint.Join.ROUND
         } else {
             glyphPaint.xfermode = null
+            glyphPaint.style = Paint.Style.FILL
             glyphPaint.color = if (glyphFollowFrame) fillColor else glyphColor
         }
 
@@ -437,7 +445,7 @@ open class ThemedBatteryDrawable(private val context: Context, frameColor: Int) 
             c.translate(xCursor, vOff)
             c.drawPath(g.path.asAndroidPath(), glyphPaint)
             c.restore()
-            xCursor += g.width + INTER_GLYPH_PADDING
+            xCursor += g.width + glyphPadding
         }
         c.restore()
         glyphPaint.xfermode = null
@@ -648,5 +656,8 @@ open class ThemedBatteryDrawable(private val context: Context, frameColor: Int) 
         private const val GLYPH_WIDTH_BUDGET_FRACTION = 0.90f
         private const val GLYPH_BOLT_GAP_FRACTION = 0.06f
         private const val INTER_GLYPH_PADDING = 1f
+        private const val KNOCKOUT_GLYPH_SIZE_FRACTION = 0.70f
+        private const val INTER_KNOCKOUT_GLYPH_PADDING = 1.3f
+        private const val KNOCKOUT_GLYPH_STROKE = 0.6f
     }
 }
