@@ -329,6 +329,8 @@ public class ExpandableNotificationRow extends ActivatableNotificationView
     private boolean mShowNoBackground;
     /** Whether this is a heads-up on Liquid Glass, over the blurred app. */
     private boolean mHeadsUpGlass;
+    /** Whether windows can blur now, which the glass of a heads-up is drawn with. */
+    private boolean mIsWindowBlurSupported = true;
     private ExpandableNotificationRow mNotificationParent;
     private OnExpandClickListener mOnExpandClickListener;
     private Path mExpandingClipPath;
@@ -5082,8 +5084,15 @@ public class ExpandableNotificationRow extends ActivatableNotificationView
      * color of its own.
      */
     private boolean isHeadsUpOnGlass() {
-        return (isPinned() || mHeadsupDisappearRunning) && mIsBlurSupported && !mOnKeyguard
+        return (isPinned() || mHeadsupDisappearRunning) && mIsBlurSupported
+                && mIsWindowBlurSupported && !mOnKeyguard
                 && !isDozing() && mBgTint == NO_COLOR && LiquidGlass.isEnabled(mContext);
+    }
+
+    /** Sets whether windows can blur now, without which a heads-up has its solid card. */
+    public void setIsWindowBlurSupported(boolean isWindowBlurSupported) {
+        mIsWindowBlurSupported = isWindowBlurSupported;
+        updateHeadsUpGlass();
     }
 
     private void updateHeadsUpGlass() {
