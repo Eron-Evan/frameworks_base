@@ -64,7 +64,8 @@ internal fun TilePlacementGrid(
         val width = constraints.maxWidth
         val gapX = columnSpacing.roundToPx()
         val gapY = rowSpacing.roundToPx()
-        val cellWidth = (width - gapX * (columns - 1)) / columns.toFloat()
+        // There can be less room than the gaps take, such as while the screen rotates.
+        val cellWidth = ((width - gapX * (columns - 1)) / columns.toFloat()).coerceAtLeast(0f)
         val placeables =
             measurables.mapIndexed { index, measurable ->
                 val cells = placements[index].columns
