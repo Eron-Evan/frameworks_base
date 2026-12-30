@@ -154,7 +154,16 @@ fun ContentScope.QuickSettingsContent(
                             .filterNotNull()
                             .collect { isBrightnessSliderInteractable = it >= .5f }
                     }
-                    Element(modifier = Modifier, key = Elements.BrightnessSlider) {
+                    // The space around the slider must stay out of the element. The slider of the
+                    // shade has none, and as both share the element while the shade moves, the
+                    // slider would jump once it stops.
+                    Element(
+                        modifier =
+                            Modifier.padding(
+                                vertical = dimensionResource(id = R.dimen.qs_brightness_margin_top)
+                            ),
+                        key = Elements.BrightnessSlider,
+                    ) {
                         BrightnessSliderContainer(
                             viewModel.brightnessSliderViewModel,
                             containerColors =
@@ -163,13 +172,9 @@ fun ContentScope.QuickSettingsContent(
                                     ContainerColors.defaultContainerColor,
                                 ),
                             modifier =
-                                Modifier.padding(
-                                        vertical =
-                                            dimensionResource(id = R.dimen.qs_brightness_margin_top)
-                                    )
-                                    .thenIf(!isBrightnessSliderInteractable) {
-                                        Modifier.gesturesDisabled()
-                                    },
+                                Modifier.thenIf(!isBrightnessSliderInteractable) {
+                                    Modifier.gesturesDisabled()
+                                },
                             allowVolumeSlider = true,
                         )
                     }
